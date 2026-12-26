@@ -3,17 +3,17 @@ import StarlightFooter from "@astrojs/starlight/components/Footer.astro";
 import EditLink from "@astrojs/starlight/components/EditLink.astro";
 ---
 
-{Astro.url.pathname.startsWith("/projects/infrastructure/") ? (
+{(Astro.url.pathname.startsWith("/projects/infrastructure/") || Astro.url.pathname.startsWith("/open-source/")) ? (
   <StarlightFooter />
 ) : (
   <div class="edit-link"><EditLink /></div>
 )}
 <footer>
   <nav aria-label="Legal">
-    <a href="https://henrymeyer.de/contact/">Contact</a>
+    <a href="/contact/">Contact</a>
     <a href="https://henrymeyer.de/legal/imprint/">Imprint</a>
     <a href="/legal/privacy/">Privacy Policy</a>
-    <a href="https://henrymeyer.de/code-of-conduct/">Code of Conduct</a>
+    <a href="/open-source/code-of-conduct/">Code of Conduct</a>
   </nav>
   <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
   <p class="copyright">&copy; 2026 Henry Meyer.</p>

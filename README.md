@@ -58,17 +58,22 @@ for example, `src/content/docs/projects/modpacks/hmt-pack/installation.mdx` is a
 `/projects/modpacks/hmt-pack/installation/`. Add pages to the sidebar in
 `astro.config.mjs` when they should appear in site navigation.
 
-## Infrastructure documentation
+## Synced documentation
 
 `npm run dev` and `npm run build` first run `npm run sync:docs`. Git fetches a
 shallow snapshot of each public `main` branch. The generated directories under
-`src/content/docs/projects/infrastructure/` are ignored by Git. Edit pages in
+`src/content/docs/projects/infrastructure/` and `src/content/docs/open-source/`
+are ignored by Git. Edit pages in
 the source repositories and rerun the sync to refresh them. Each guide needs
 `title`, `description` and a unique integer `sidebar.order`. The standalone
 privacy and contributor documents stay in their source repositories.
 
+Open Source imports the four community files listed in `scripts/sync-docs.mjs`
+from [HMLabs-Gaming/.github](https://github.com/HMLabs-Gaming/.github).
+The sync generates page metadata from the source headings.
+
 To preview unpublished changes, point `HMLABS_DOCS_ROOT` at the directory
-containing the `release-workflows` and `Hangar-Publish` checkouts. For sibling
+containing the `release-workflows`, `Hangar-Publish` and `.github` checkouts. For sibling
 checkouts in PowerShell, run `$env:HMLABS_DOCS_ROOT = '..'` before the npm command.
 Remove the variable to use GitHub again. Leave it unset on Vercel.
 

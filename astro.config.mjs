@@ -7,7 +7,8 @@ export default defineConfig({
   site: "https://hmlabs.eu",
   redirects: {
     "/links": "/",
-    "/contact": "https://henrymeyer.de/contact/",
+    "/contribute": "/open-source/contributing/",
+    "/open-source": "/open-source/contributing/",
     "/imprint": "https://henrymeyer.de/legal/imprint/",
     "/legal/imprint": "https://henrymeyer.de/legal/imprint/",
     "/code-of-conduct": "https://henrymeyer.de/code-of-conduct/",
@@ -22,6 +23,7 @@ export default defineConfig({
         Footer: "./src/components/Footer.astro",
         Head: "./src/components/Head.astro",
         PageTitle: "./src/components/PageTitle.astro",
+        SocialIcons: "./src/components/SocialIcons.astro",
         TableOfContents: "./src/components/TableOfContents.astro",
       },
       social: [
@@ -49,6 +51,10 @@ export default defineConfig({
         {
           label: "Team",
           slug: "team",
+        },
+        {
+          label: "Contact",
+          slug: "contact",
         },
         {
           label: "Modpacks",
@@ -290,8 +296,9 @@ export default defineConfig({
           ],
         },
         {
-          label: "Contribute",
-          slug: "contribute",
+          label: "Open Source",
+          collapsed: true,
+          items: [{ autogenerate: { directory: "open-source" } }],
         },
       ],
     }),

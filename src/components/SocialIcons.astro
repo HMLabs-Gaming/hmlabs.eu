@@ -1,0 +1,24 @@
+---
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+---
+
+<a class="sl-hidden md:sl-flex" href="/contact/" aria-current={Astro.url.pathname === "/contact/" ? "page" : undefined}>Contact</a>
+<SocialIcons />
+
+<style>
+  a {
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.5rem 0;
+  }
+
+  a:hover,
+  a:focus-visible,
+  a[aria-current] {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

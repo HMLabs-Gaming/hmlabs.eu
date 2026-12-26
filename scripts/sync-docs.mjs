@@ -6,14 +6,24 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import yaml from "js-yaml";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const destination = "src/content/docs/projects/infrastructure";
+const destination = "src/content/docs";
+const community = {
+  CONTRIBUTING: ["contributing", "Contributing", "How to report issues, suggest features and submit changes."],
+  CODE_OF_CONDUCT: ["code-of-conduct", "Code of Conduct", "Community standards and enforcement guidelines."],
+  SECURITY: ["security", "Security Policy", "How to report vulnerabilities privately."],
+  SUPPORT: ["support", "Support", "Where to get help with HMLabs projects."],
+};
+const communityFiles = Object.keys(community).map(name => name + ".md");
 const sources = [
+  { repo: ".github", directory: "open-source" },
   {
     repo: "release-workflows",
+    directory: "projects/infrastructure/release-workflows",
     required: "index setup naming secrets platform-publishing examples contributing migration troubleshooting",
   },
   {
     repo: "Hangar-Publish",
+    directory: "projects/infrastructure/hangar-publish",
     required: "index setup configuration files dependencies examples troubleshooting",
   },
 ];
@@ -44,6 +54,16 @@ async function snapshot(repo, work) {
   const files = new Map();
   if (local) {
     const checkout = path.resolve(root, local, repo);
+    if (repo === ".github") {
+      if (!(await fs.lstat(checkout)).isDirectory()) throw Error("Invalid community checkout");
+      for (const name of communityFiles) {
+        const file = path.join(checkout, name);
+        if (!(await fs.lstat(file)).isFile()) throw Error("Invalid community file: " + name);
+        files.set(name, await fs.readFile(file));
+      }
+      console.log(repo, "local working tree at", git(checkout, "rev-parse", "HEAD").toString().trim());
+      return files;
+    }
     const docs = path.join(checkout, "docs");
     if (!(await fs.lstat(docs)).isDirectory()) throw Error("Invalid docs directory");
     async function read(dir = "") {
@@ -64,10 +84,17 @@ async function snapshot(repo, work) {
       "https://github.com/HMLabs-Gaming/" + repo + ".git", "refs/heads/main");
     const sha = git(work, "rev-parse", "FETCH_HEAD").toString().trim();
     console.log(repo, sha);
-    const entries = git(work, "ls-tree", "-rz", sha, "--", "docs/").toString().split("\0");
+    const paths = repo === ".github" ? communityFiles : ["docs/"];
+    const entries = git(work, "ls-tree", "-rz", sha, "--", ...paths).toString().split("\0");
     for (const entry of entries) {
-      const match = /^100644 blob ([a-f0-9]+)\tdocs\/(.+)$/.exec(entry);
-      if (match && eligible(match[2])) files.set(match[2], git(work, "cat-file", "blob", match[1]));
+      const match = /^100644 blob ([a-f0-9]+)\t(.+)$/.exec(entry);
+      if (!match) continue;
+      const [, hash, file] = match;
+      if (repo === ".github") {
+        if (communityFiles.includes(file)) files.set(file, git(work, "cat-file", "blob", hash));
+      } else if (file.startsWith("docs/") && eligible(file.slice(5))) {
+        files.set(file.slice(5), git(work, "cat-file", "blob", hash));
+      }
     }
   }
   return files;
@@ -90,26 +117,39 @@ function rewrite(body, name, files, repo, assets) {
     }
     if (node.url) {
       const url = node.url;
-      if (/^(https?:\/\/|mailto:|#)/i.test(url)) return;
-      if (/^[a-z]+:|^\/\/|\\|[\x00-\x20]/i.test(url)) throw Error("Unsafe link in " + name);
       const [, raw, suffix] = /^([^?#]*)(.*)$/.exec(url);
-      const target = path.posix.normalize(path.posix.join(
-        raw.startsWith("/") ? "docs" : path.posix.dirname("docs/" + name), decodeURIComponent(raw),
-      )).replace(/\/$/, "");
-      if (target.startsWith("../") || target === "..") throw Error("Link outside repository: " + url);
       let href;
-      if (!target.startsWith("docs/") && target !== "docs") {
-        href = base + (raw.endsWith("/") ? "/tree/main/" : "/blob/main/") + target.split("/").map(encodeURIComponent).join("/");
-      } else {
-        const file = target === "docs" ? "index.md" : target.slice(5);
-        const page = [file, file + ".md", file + "/index.md"].find(candidate => candidate.endsWith(".md") && files.has(candidate));
-        if (page) {
-          href = prefix + page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "/");
-        } else if (files.has(file)) {
-          assets.add(file);
-          href = "./" + path.posix.relative(path.posix.dirname(name), file);
+      if (repo === ".github") {
+        const file = raw.replace(/^(?:https:\/\/github\.com\/HMLabs-Gaming\/\.github\/blob\/main\/|\.\/)/, "");
+        if (communityFiles.includes(file)) {
+          href = "/open-source/" + community[file.slice(0, -3)][0] + "/";
+        } else if (raw.startsWith("https://hmlabs.eu/")) {
+          href = raw.slice("https://hmlabs.eu".length);
+        } else if (/^\/(?!\/)/.test(raw)) return;
+      }
+      if (!href && /^(https?:\/\/|mailto:|#)/i.test(url)) return;
+      if (/^\/\/|\\|[\x00-\x20]/i.test(url) || (!href && /^[a-z]+:/i.test(url))) {
+        throw Error("Unsafe link in " + name);
+      }
+      if (!href && repo === ".github") throw Error("Unknown community link: " + url);
+      if (!href) {
+        const target = path.posix.normalize(path.posix.join(
+          raw.startsWith("/") ? "docs" : path.posix.dirname("docs/" + name), decodeURIComponent(raw),
+        )).replace(/\/$/, "");
+        if (target.startsWith("../") || target === "..") throw Error("Link outside repository: " + url);
+        if (!target.startsWith("docs/") && target !== "docs") {
+          href = base + (raw.endsWith("/") ? "/tree/main/" : "/blob/main/") + target.split("/").map(encodeURIComponent).join("/");
         } else {
-          throw Error("Missing link target in " + name + ": " + url);
+          const file = target === "docs" ? "index.md" : target.slice(5);
+          const page = [file, file + ".md", file + "/index.md"].find(candidate => candidate.endsWith(".md") && files.has(candidate));
+          if (page) {
+            href = prefix + page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "/");
+          } else if (files.has(file)) {
+            assets.add(file);
+            href = "./" + path.posix.relative(path.posix.dirname(name), file);
+          } else {
+            throw Error("Missing link target in " + name + ": " + url);
+          }
         }
       }
       const { start, end } = node.position;
@@ -128,12 +168,29 @@ function rewrite(body, name, files, repo, assets) {
   return body;
 }
 
+function communityPage(name, bytes) {
+  const [slug, label, description] = community[name.slice(0, -3)];
+  const order = communityFiles.indexOf(name) + 1;
+  const text = decoder.decode(bytes).replaceAll("\r\n", "\n").trim();
+  if (!text) throw Error("Empty community file: " + name);
+  const heading = /^# (.+)\n/.exec(text);
+  if (!heading) throw Error("Missing title in " + name);
+  const title = heading[1];
+  const editUrl = "https://github.com/HMLabs-Gaming/.github/edit/main/" + name;
+  const header = yaml.dump({ title, description, sidebar: { order, label }, editUrl });
+  const content = text.slice(heading[0].length).trim();
+  if (!content || content.startsWith("---")) throw Error("Invalid community content: " + name);
+  const body = rewrite(content, name, new Map(), ".github", new Set());
+  return [slug + ".md", "---\n" + header + "---\n" + body + "\n"];
+}
+
 async function prepare(source, files, stage) {
   const { repo, required } = source;
-  for (const page of required.split(" ")) {
-    if (!files.has(page + ".md")) throw Error(repo + ": missing " + page + ".md");
+  const expected = repo === ".github" ? communityFiles : required.split(" ").map(page => page + ".md");
+  for (const file of expected) {
+    if (!files.has(file)) throw Error(repo + ": missing " + file);
   }
-  const output = path.join(stage, repo.toLowerCase());
+  const output = path.join(stage, source.directory);
   const assets = new Set();
   const orders = new Set();
   const generated = [];
@@ -144,6 +201,10 @@ async function prepare(source, files, stage) {
     generated.push(name);
   }
   for (const [name, bytes] of files) {
+    if (repo === ".github") {
+      await save(...communityPage(name, bytes));
+      continue;
+    }
     if (!name.endsWith(".md")) continue;
     const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]+)$/.exec(decoder.decode(bytes));
     if (!match) throw Error(repo + ": invalid frontmatter in " + name);
@@ -180,12 +241,17 @@ async function checkExisting(dir) {
   return true;
 }
 
-let parent = root;
-for (const part of destination.split("/")) {
-  parent = path.join(parent, part);
-  await fs.mkdir(parent).catch(error => { if (error.code !== "EEXIST") throw error; });
-  if (!(await fs.lstat(parent)).isDirectory()) throw Error("Unsafe destination: " + parent);
+async function ensureDirectory(relative) {
+  let dir = root;
+  for (const part of relative.split("/")) {
+    dir = path.join(dir, part);
+    await fs.mkdir(dir).catch(error => { if (error.code !== "EEXIST") throw error; });
+    if (!(await fs.lstat(dir)).isDirectory()) throw Error("Unsafe destination: " + dir);
+  }
+  return dir;
 }
+const parent = await ensureDirectory(destination);
+await ensureDirectory(destination + "/projects/infrastructure");
 const stage = await fs.mkdtemp(path.join(parent, ".sync-"));
 const installed = [];
 let preserve = false;
@@ -197,19 +263,19 @@ try {
   for (const [index, source] of sources.entries()) {
     await prepare(source, snapshots[index], stage);
   }
-  for (const { repo } of sources) {
-    const name = repo.toLowerCase();
-    const dest = path.join(parent, name);
-    const backup = path.join(stage, name + ".backup");
+  for (const { directory } of sources) {
+    const dest = path.join(parent, directory);
+    const output = path.join(stage, directory);
+    const backup = output + ".backup";
     const exists = await checkExisting(dest);
     if (exists) await fs.rename(dest, backup);
-    installed.push({ dest, backup, exists });
-    await fs.rename(path.join(stage, name), dest);
+    installed.push({ dest, output, backup, exists });
+    await fs.rename(output, dest);
   }
 } catch (error) {
   preserve = true;
-  for (const { dest, backup, exists } of installed.reverse()) {
-    await fs.rename(dest, path.join(stage, path.basename(dest))).catch(error => {
+  for (const { dest, output, backup, exists } of installed.reverse()) {
+    await fs.rename(dest, output).catch(error => {
       if (error.code !== "ENOENT") throw error;
     });
     if (exists) await fs.rename(backup, dest);

@@ -2,25 +2,42 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 
 export const onRequest = defineRouteMiddleware(({ locals, url }) => {
   const route = locals.starlightRoute;
-  const infrastructure = route.sidebar.find(
-    (entry) => entry.type === "group" && entry.label === "Infrastructure",
+  const sections = route.sidebar.filter(
+    (entry) => entry.type === "group" && ["Open Source", "Infrastructure"].includes(entry.label),
   );
-  if (infrastructure?.type !== "group") return;
+  const infrastructure = sections.find((entry) => entry.label === "Infrastructure");
 
-  for (const group of infrastructure.entries) {
-    if (group.type !== "group") continue;
-    const pages = group.entries.filter((entry) => entry.type === "link");
-    const index = pages.findIndex((page) => page.href === url.pathname);
-    if (index < 0) continue;
+  for (const section of sections) {
+    if (section.type !== "group") continue;
+    const groups = section === infrastructure ? section.entries : [section];
+    for (const group of groups) {
+      if (group.type !== "group") continue;
+      const pages = group.entries.filter((entry) => entry.type === "link");
+      const index = pages.findIndex((page) => page.href === url.pathname);
+      if (index < 0) continue;
 
-    route.sidebar = [
-      ...route.sidebar.filter((entry) => entry.type === "link" && entry.label === "Projects"),
-      { ...group, collapsed: false },
-    ];
-    route.pagination = { prev: pages[index - 1], next: pages[index + 1] };
-    return;
+      route.sidebar = [
+        ...route.sidebar.filter((entry) => entry.type === "link" && entry.label === "Projects"),
+        { ...group, collapsed: false },
+      ];
+      route.pagination = { prev: pages[index - 1], next: pages[index + 1] };
+      return;
+    }
   }
 
+  const community = sections.find((entry) => entry.label === "Open Source");
+  if (community?.type === "group") {
+    const overview = community.entries.find(
+      (entry) => entry.type === "link" && entry.href === "/open-source/contributing/",
+    );
+    if (overview?.type === "link") {
+      route.sidebar = route.sidebar.map((entry) =>
+        entry === community ? { ...overview, label: community.label } : entry,
+      );
+    }
+  }
+
+  if (infrastructure?.type !== "group") return;
   const links = infrastructure.entries.flatMap((group) => {
     if (group.type !== "group") return [];
     const overview = group.entries.find(
