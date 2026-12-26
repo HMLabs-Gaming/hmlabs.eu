@@ -16,6 +16,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "HMLabs",
+      customCss: ["./src/styles/brand.css"],
       editLink: { baseUrl: "https://github.com/HMLabs-Gaming/hmlabs.eu/edit/main/" },
       routeMiddleware: ["./src/infrastructure-navigation.ts"],
       favicon: "/favicon.ico",

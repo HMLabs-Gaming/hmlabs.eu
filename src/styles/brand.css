@@ -1,0 +1,38 @@
+/* HMLabs crystal palette from src/assets/logo.png. */
+:root {
+  --sl-color-black: rgb(26, 26, 26);
+  --sl-color-gray-6: rgb(40, 40, 40);
+  --sl-color-gray-5: rgb(59, 59, 59);
+  --sl-color-gray-4: rgb(92, 92, 92);
+  --sl-color-gray-3: rgb(143, 143, 143);
+  --sl-color-gray-2: rgb(196, 196, 196);
+  --sl-color-gray-1: rgb(240, 240, 240);
+  --sl-color-backdrop-overlay: rgb(26 26 26 / 66%);
+
+  --sl-color-accent-low: rgb(8, 56, 30);
+  --sl-color-accent: rgb(46, 203, 106);
+  --sl-color-accent-high: rgb(78, 238, 142);
+}
+
+:root[data-theme="light"] {
+  --sl-color-black: rgb(255, 255, 255);
+  --sl-color-gray-7: rgb(247, 247, 247);
+  --sl-color-gray-6: rgb(240, 240, 240);
+  --sl-color-gray-5: rgb(196, 196, 196);
+  --sl-color-gray-4: rgb(143, 143, 143);
+  --sl-color-gray-3: rgb(92, 92, 92);
+  --sl-color-gray-2: rgb(59, 59, 59);
+  --sl-color-gray-1: rgb(40, 40, 40);
+  --sl-color-white: rgb(26, 26, 26);
+  --sl-color-backdrop-overlay: rgb(92 92 92 / 66%);
+
+  --sl-color-accent-low: rgb(140, 255, 190);
+  /* Midpoint between the logo's shadow and its most common green. */
+  --sl-color-accent: rgb(16, 102, 53);
+  --sl-color-accent-high: rgb(8, 56, 30);
+}
+
+:where(a, button, summary, select, input, textarea):focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 3px;
+}
