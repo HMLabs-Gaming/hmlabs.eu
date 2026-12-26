@@ -50,7 +50,7 @@ src/components/          Custom Astro and Starlight components
 src/content/docs/        Markdown and MDX documentation pages
 src/content.config.ts    Content collection configuration
 astro.config.mjs         Site metadata, redirects, integrations, and sidebar
-vercel.json              Legacy project redirects
+vercel.mjs               Automatic project shortcuts and legacy aliases
 ```
 
 Documentation pages are created below `src/content/docs/`. Their paths become site URLs;
@@ -93,9 +93,10 @@ files, or generated `dist/` output.
 ## Deployment
 
 Astro generates a static site in `dist/`. The canonical URL is configured in
-`astro.config.mjs`, and `vercel.json` preserves redirects from older project URLs to their
-current documentation pages. Deployment is handled by the hosting configuration for the
-site.
+`astro.config.mjs`. Each project with an `index.md` or `index.mdx` under
+`src/content/docs/projects/<category>/<slug>/` automatically gets a short
+`/<slug>` URL. Astro and Vercel share the redirect rules in `vercel.mjs`.
+Only aliases that differ from the project slug need an explicit entry.
 
 ## Links
 

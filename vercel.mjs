@@ -1,0 +1,31 @@
+import { globSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const docs = fileURLToPath(new URL("./src/content/docs/", import.meta.url));
+const redirects = new Map([
+  ["/js-green-diamond-ore", "/projects/resourcepacks/js-green-ores/"],
+  ["/js-green-ancient-debris-ore", "/projects/resourcepacks/js-green-ores/"],
+  ["/js-green-redstone-ore", "/projects/resourcepacks/js-green-ores/"],
+  ["/js-green-iron-ore", "/projects/resourcepacks/js-green-ores/"],
+  ["/js-cyan-diamond-ore", "/projects/resourcepacks/js-cyan-ores/"],
+  ["/hmtsync", "/projects/plugins/hmtsync/"],
+]);
+
+// Only project entry pages get a short URL. Nested guides keep their full paths.
+for (const file of globSync("projects/*/*/index.{md,mdx}", { cwd: docs }).sort()) {
+  const [section, category, slug] = file.split(/[\\/]/);
+  const source = `/${slug}`;
+  const destination = `/${section}/${category}/${slug}/`;
+  if (redirects.has(source) && redirects.get(source) !== destination) {
+    throw new Error(`Conflicting project redirects for ${source}`);
+  }
+  redirects.set(source, destination);
+}
+
+export const config = {
+  redirects: Array.from(redirects, ([source, destination]) => ({
+    source,
+    destination,
+    permanent: true,
+  })),
+};

@@ -1,11 +1,15 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { config as vercel } from "./vercel.mjs";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://hmlabs.eu",
   redirects: {
+    ...Object.fromEntries(
+      vercel.redirects.map(({ source, destination }) => [source, { destination, status: 308 }]),
+    ),
     "/links": "/",
     "/contribute": "/open-source/contributing/",
     "/open-source": "/open-source/contributing/",
