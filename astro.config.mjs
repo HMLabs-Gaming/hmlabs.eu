@@ -209,6 +209,10 @@ export default defineConfig({
               slug: "projects/mods/hm-scoreboard-toggle",
             },
             {
+              label: "HM Inventory Key",
+              slug: "projects/mods/hm-inventory-key",
+            },
+            {
               label: "Attribute PVP Helper Reforged",
               slug: "projects/mods/attribute-pvp-helper-reforged",
             },

@@ -1,0 +1,41 @@
+---
+title: HM Inventory Key
+description: Restore hotbar swaps when a key also controls inventory navigation in Minecraft Java 26.4.1.
+---
+
+<div
+  className="project-badges"
+  style={{ display: "flex", flexWrap: "wrap", gap: "0.25rem" }}
+>
+  <a href="https://github.com/HMLabs-Gaming/hm-inventory-key">
+    <img
+      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg"
+      alt="Available on GitHub"
+    />
+  </a>
+</div>
+
+HM Inventory Key is a client-side Fabric mod for Minecraft Java Edition 26.4.1. If a hotbar key also controls keyboard navigation or selection, the mod lets you swap items while hovering over an inventory slot.
+
+## Features
+
+- **Hotbar swaps:** Use Tab, the arrow keys, Space, Enter or keypad Enter when bound to a hotbar slot. The slot under your pointer must accept the swap.
+- **One swap per press:** Holding the key performs one swap while the mod handles that press.
+- **Vanilla controls:** Standard number keys, focused text fields and menu activation keep their usual behavior. Move the pointer away from slots to navigate with the keyboard.
+- **Creative inventory:** Regular player slots support swaps. The item catalog and item deletion keep their vanilla behavior.
+
+## Installation
+
+1. Set up a Minecraft Java 26.4.1 profile with Java 25 and Fabric Loader 0.20.1 or later.
+2. Download the mod JAR for 26.4.1 from [GitHub Releases](https://github.com/HMLabs-Gaming/hm-inventory-key/releases) and place it in the profile's `mods` folder.
+3. Launch the Fabric profile. Only the client needs the mod. Fabric API is optional.
+
+## Using the mod
+
+In **Options → Controls → Key Binds**, assign `Tab` to a hotbar slot. Open your inventory or a chest, hover over a slot and tap `Tab` to swap its contents with the bound hotbar slot.
+
+## Configuration
+
+Hotbar swaps are enabled by default on new installations. To change this setting, install the optional Mod Menu for Minecraft 26.4.1. Open **Mods → HM Inventory Key**, click the configure button and toggle **Prioritize hotbar swaps**.
+
+Changes apply immediately and are saved automatically. Your preference carries over when you update the mod.
