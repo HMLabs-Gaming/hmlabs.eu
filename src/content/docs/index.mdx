@@ -3,198 +3,24 @@ title: HMLabs
 head:
   - tag: title
     content: HMLabs
-description: HMLabs is an independent collection of open-source Minecraft mods, plugins, modpacks, resource packs, and software tools.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+description: Explore HMLabs open-source Minecraft mods, plugins, modpacks, resource packs and developer tools.
+template: splash
 hero:
-  tagline: HMLabs is an independent collection of open-source Minecraft mods, plugins, modpacks, resource packs, and software tools.
+  title: 'Open-source projects for <span>Minecraft</span>.'
+  tagline: We make mods, modpacks and resource packs for players, plugins for servers and tools for publishing releases.
   image:
     file: ../../assets/logo.png
+    alt: HMLabs
   actions:
-    - text: All Projects
+    - text: Explore Projects
       link: /projects/
       icon: right-arrow
-    - text: Team
-      link: /team/
-      variant: minimal
-    - text: Modrinth
-      link: https://modrinth.com/organization/9zYhowm8
-      icon: external
-      variant: minimal
-    - text: CurseForge
-      link: https://www.curseforge.com/members/henrymmey/projects
-      icon: external
-      variant: minimal
+    - text: View on GitHub
+      link: https://github.com/HMLabs-Gaming
+      icon: github
+      variant: secondary
 ---
 
-import github from "../../assets/badges/github.png";
-import modrinth from "../../assets/badges/modrinth-color.png";
-import curseforge from "../../assets/badges/curseforge.svg";
-import spigot from "../../assets/badges/spigotmc-color.png";
-import hangar from "../../assets/badges/hangar-color.png";
-import discord from "../../assets/badges/discord-color.png";
-import email from "../../assets/badges/icons8-email.png";
+import Home from "../../components/Home.astro";
 
-<section
-  aria-label="HMLabs links"
-  style={{
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    gap: "0.75rem",
-    margin: "-1rem auto 0",
-    maxWidth: "52rem",
-  }}
->
-  <a
-    href="https://github.com/HMLabs-Gaming"
-    target="_blank"
-    rel="noreferrer"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={github.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>GitHub</span>
-  </a>
-  <a
-    href="https://modrinth.com/organization/9zYhowm8"
-    target="_blank"
-    rel="noreferrer"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={modrinth.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>Modrinth</span>
-  </a>
-  <a
-    href="https://www.curseforge.com/members/henrymmey/projects"
-    target="_blank"
-    rel="noreferrer"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={curseforge.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>CurseForge</span>
-  </a>
-  <a
-    href="https://hangar.papermc.io/HMLabs-Gaming"
-    target="_blank"
-    rel="noreferrer"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={hangar.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>Hangar</span>
-  </a>
-  <a
-    href="https://www.spigotmc.org/members/henrymmey.2623317/"
-    target="_blank"
-    rel="noreferrer"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={spigot.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>SpigotMC</span>
-  </a>
-  <a
-    href="https://discord.gg/fuAx3waeHp"
-    target="_blank"
-    rel="noreferrer"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={discord.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>Discord</span>
-  </a>
-  <a
-    href="/contact/"
-    style={{
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "0.55rem",
-      padding: "0.55rem 0.8rem",
-      border: "1px solid var(--sl-color-gray-5)",
-      borderRadius: "0.6rem",
-      color: "var(--sl-color-text)",
-      textDecoration: "none",
-    }}
-  >
-    <img
-      src={email.src}
-      alt=""
-      style={{ width: "1.5rem", height: "1.5rem", objectFit: "contain" }}
-    />{" "}
-    <span>Contact</span>
-  </a>
-</section>
+<Home />
