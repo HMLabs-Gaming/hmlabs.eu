@@ -73,7 +73,7 @@ from [HMLabs-Gaming/.github](https://github.com/HMLabs-Gaming/.github).
 The sync generates page metadata from the source headings.
 
 To preview unpublished changes, point `HMLABS_DOCS_ROOT` at the directory
-containing the `release-workflows`, `Hangar-Publish` and `.github` checkouts. For sibling
+containing the `release-workflows`, `Hangar-Publish`, `icon-generator` and `.github` checkouts. For sibling
 checkouts in PowerShell, run `$env:HMLABS_DOCS_ROOT = '..'` before the npm command.
 Remove the variable to use GitHub again. Leave it unset on Vercel.
 

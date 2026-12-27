@@ -26,6 +26,11 @@ const sources = [
     directory: "projects/infrastructure/hangar-publish",
     required: "index setup configuration files dependencies examples troubleshooting",
   },
+  {
+    repo: "icon-generator",
+    directory: "projects/infrastructure/icon-generator",
+    required: "index setup",
+  },
 ];
 const local = process.env.HMLABS_DOCS_ROOT;
 const marker = ".hmlabs-generated";
@@ -75,6 +80,14 @@ async function snapshot(repo, work) {
       }
     }
     await read();
+    if (repo === "icon-generator") {
+      const assets = path.join(checkout, "public");
+      const mark = path.join(assets, "mark.svg");
+      if (!(await fs.lstat(assets)).isDirectory() || !(await fs.lstat(mark)).isFile()) {
+        throw Error("Invalid Icon Generator mark");
+      }
+      files.set("mark.svg", await fs.readFile(mark));
+    }
     console.log(repo, "local working tree at", git(checkout, "rev-parse", "HEAD").toString().trim());
   } else {
     // A bare fetch never checks out or executes repository files.
@@ -85,6 +98,7 @@ async function snapshot(repo, work) {
     const sha = git(work, "rev-parse", "FETCH_HEAD").toString().trim();
     console.log(repo, sha);
     const paths = repo === ".github" ? communityFiles : ["docs/"];
+    if (repo === "icon-generator") paths.push("public/mark.svg");
     const entries = git(work, "ls-tree", "-rz", sha, "--", ...paths).toString().split("\0");
     for (const entry of entries) {
       const match = /^100644 blob ([a-f0-9]+)\t(.+)$/.exec(entry);
@@ -92,6 +106,8 @@ async function snapshot(repo, work) {
       const [, hash, file] = match;
       if (repo === ".github") {
         if (communityFiles.includes(file)) files.set(file, git(work, "cat-file", "blob", hash));
+      } else if (repo === "icon-generator" && file === "public/mark.svg") {
+        files.set("mark.svg", git(work, "cat-file", "blob", hash));
       } else if (file.startsWith("docs/") && eligible(file.slice(5))) {
         files.set(file.slice(5), git(work, "cat-file", "blob", hash));
       }
@@ -216,11 +232,22 @@ async function prepare(source, files, stage) {
     orders.add(sidebar.order);
     const editUrl = "https://github.com/HMLabs-Gaming/" + repo + "/edit/main/docs/" + name;
     const header = yaml.dump({ title, description, sidebar: { order: sidebar.order }, editUrl });
-    const body = rewrite(match[2].replace(/^\s*# [^\n]+\n/, ""), name, files, repo, assets);
+    let body = rewrite(match[2].replace(/^\s*# [^\n]+\n/, ""), name, files, repo, assets);
+    if (repo === "icon-generator" && name === "index.md") {
+      body = body.replace("[Open the Icon Generator]", "[Open Icon Generator]");
+    }
     if (!body.trim()) throw Error("Empty page: " + name);
     await save(name, "---\n" + header + "---\n" + body);
   }
   for (const asset of assets) await save(asset, files.get(asset));
+  if (repo === "icon-generator") {
+    // Accept only the standalone, single-path logo without scripts or external references.
+    const mark = decoder.decode(files.get("mark.svg")).trim();
+    if (!/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 32 32"><path fill="#[a-fA-F0-9]{6}" d="[MmLlHhVvZz0-9. ,+-]+"\/><\/svg>$/.test(mark)) {
+      throw Error("Unexpected Icon Generator mark");
+    }
+    await save("mark.svg", mark);
+  }
   await fs.writeFile(path.join(output, marker), JSON.stringify(generated));
 }
 

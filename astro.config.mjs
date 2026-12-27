@@ -302,6 +302,11 @@ export default defineConfig({
               collapsed: true,
               items: [{ autogenerate: { directory: "projects/infrastructure/hangar-publish" } }],
             },
+            {
+              label: "Icon Generator",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "projects/infrastructure/icon-generator" } }],
+            },
           ],
         },
         {
