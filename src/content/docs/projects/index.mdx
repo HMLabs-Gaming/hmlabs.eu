@@ -4,6 +4,7 @@ description: Explore HMLabs Minecraft mods, plugins, modpacks, and resource pack
 ---
 
 import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+import { featuredProjects } from "../../../featured-projects";
 
 ### Need support?
 
@@ -25,14 +26,14 @@ import { LinkCard, CardGrid } from "@astrojs/starlight/components";
   </a>
 </div>
 
+## Launcher
+
+<LinkCard {...featuredProjects.launch} />
+
 ## Modpacks
 
 <CardGrid>
-  <LinkCard
-    title="HM Basic Play"
-    href="/projects/modpacks/hm-basic-play/"
-    description="A lightweight, small optimized daily driver modpack. For everyone and daily use."
-  />
+  <LinkCard {...featuredProjects.basicPlay} />
   <LinkCard
     title="JS Combat Pro"
     href="/projects/modpacks/js-combat-pro/"
@@ -103,11 +104,7 @@ import { LinkCard, CardGrid } from "@astrojs/starlight/components";
     href="/projects/mods/no-void-damage/"
     description="A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent players from taking void damage."
   />
-  <LinkCard
-    title="Villager Trade Analyzer"
-    href="/projects/mods/villager-trade-analyzer/"
-    description="See right in the trading screen whether a Villager trade is good or bad, and find better offers nearby."
-  />
+  <LinkCard {...featuredProjects.tradeAnalyzer} />
   <LinkCard
     title="Ec & Wb Command"
     href="/projects/mods/ecandwbcommand/"

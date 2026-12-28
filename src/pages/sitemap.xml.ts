@@ -17,6 +17,7 @@ const escapeXml = (value: string) =>
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = site ?? new URL("https://hmlabs.eu");
   const entries = await getCollection("docs");
+  const launch = new URL("launch/", baseUrl);
   const urls = entries.map(({ id }) => {
     const route = id.replace(/(?:^|\/)index$/, "");
     const path = route ? `${route}/` : "";
@@ -27,6 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urls,
+    `  <url><loc>${escapeXml(launch.href)}</loc></url>`,
     "</urlset>",
     "",
   ].join("\n");

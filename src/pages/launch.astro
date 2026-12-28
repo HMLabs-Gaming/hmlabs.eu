@@ -1,0 +1,316 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { getImage } from "astro:assets";
+import { Icon } from "@astrojs/starlight/components";
+import { getWindowsDownload, latestRelease, repository } from "../launch-release";
+import logo from "../assets/launch/logo.png";
+import home from "../assets/launch/home.webp";
+import discover from "../assets/launch/discover.webp";
+import library from "../assets/launch/library.webp";
+import appearance from "../assets/launch/appearance.webp";
+import skins from "../assets/launch/skins.webp";
+import screenshots from "../assets/launch/screenshots.webp";
+
+const [download, preview] = await Promise.all([
+  getWindowsDownload(),
+  getImage({ src: home, width: 1200, format: "png" }),
+]);
+const description = "HM Launch is an open-source Minecraft Java launcher for Windows x64. Discover Modrinth projects, manage instances and customize your setup.";
+const homeAlt = "HM Launch home screen with recent instances, the modpack library and the friends sidebar.";
+const features = [
+  {
+    title: "Keep each modpack in its own instance",
+    text: "Give each setup its own Minecraft version, loader and mods. Group instances in your library, search by name or jump back into a recent game from Home.",
+    image: library,
+    alt: "The instance library with green controls, custom groups and four installed modpacks.",
+  },
+  {
+    title: "Find your next modpack",
+    text: "Browse Modrinth from Discover. Filter by Minecraft version, loader and category, then install a modpack or add individual mods, shaders and resource packs.",
+    note: "CurseForge integration is planned and awaiting approval.",
+    image: discover,
+    alt: "Discover showing Modrinth modpacks with Install buttons and filters for game version, loader and category.",
+  },
+  {
+    title: "Pick your own colors",
+    text: "Choose light, dark or OLED, or follow your system theme. Set a custom accent in Appearance and see it across the launcher.",
+    image: appearance,
+    alt: "Appearance settings with four theme options and the purple accent color picker open.",
+  },
+  {
+    title: "Switch skins before you play",
+    text: "Preview a saved skin, rotate the model to check the details or choose a default skin. Add a new look from the same screen.",
+    image: skins,
+    alt: "Skin selector with a rotatable character preview, saved skin and default Minecraft skins.",
+  },
+  {
+    title: "Revisit your screenshots",
+    text: "Browse your Minecraft captures in one gallery. Search for a screenshot, sort by date or group images from a build or a survival world.",
+    image: screenshots,
+    alt: "Screenshot gallery with a village at sunset, a nighttime landscape and an underwater build.",
+  },
+];
+---
+
+<StarlightPage frontmatter={{
+  title: "HM Launch",
+  description,
+  template: "splash",
+  tableOfContents: false,
+  hero: {
+    image: { file: logo, alt: "" },
+    tagline: "Your Minecraft Java instances, modpacks and screenshots in one place.",
+    actions: [
+      { text: download === latestRelease ? "Windows x64 releases" : "Download for Windows x64", link: download, icon: "download" },
+      { text: "View on GitHub", link: repository, icon: "github", variant: "secondary" },
+    ],
+  },
+  head: [
+    { tag: "meta", attrs: { property: "og:type", content: "website" } },
+    { tag: "meta", attrs: { property: "og:image", content: new URL(preview.src, Astro.site).href } },
+    { tag: "meta", attrs: { property: "og:image:alt", content: homeAlt } },
+    { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+  ],
+}}>
+  <div class="launch not-content">
+    <p class="availability">An independent, open-source fork of the Modrinth App</p>
+    <a class="preview" href={home.src} aria-label="View the full-size HM Launch home screen">
+      <img src={home.src} width={home.width} height={home.height} alt={homeAlt} fetchpriority="high" />
+    </a>
+
+    {features.map(({ title, text, image, alt, note }) => (
+      <section class="feature">
+        <div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+          {note && <p class="note">{note}</p>}
+        </div>
+        <a class="preview" href={image.src} aria-label={`View full-size screenshot: ${title}`}>
+          <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
+        </a>
+      </section>
+    ))}
+
+    <section class="details">
+      <div>
+        <h2>Built on the Modrinth App</h2>
+        <p>HM Launch is an independent fork by HMLabs, based on the work of Modrinth contributors. It uses its own installation and profiles, separate from the Modrinth App.</p>
+        <p>There are no in-app ads, news or Modrinth+ promotions. HM Launch omits optional analytics and crash telemetry. You can hide the Hosting tab and control HM Launch’s Discord Rich Presence in settings.</p>
+        <p class="note">HM Launch is not affiliated with Modrinth, Mojang or Microsoft.</p>
+      </div>
+      <div>
+        <h2>Installation and updates</h2>
+        <p>Download the Windows x64 setup file and run it. The installer has no Windows Authenticode signature, so SmartScreen may show a warning.</p>
+        <p>HM Launch checks GitHub for updates and verifies them with Tauri’s update signature.</p>
+        <div class="resources">
+          <a href={latestRelease}>Latest release <Icon name="external" /></a>
+          <a href={repository}>Source code <Icon name="github" /></a>
+          <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-only <Icon name="external" /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</StarlightPage>
+
+<style>
+  :global(main:has(.launch)) {
+    --sl-content-width: 74rem;
+  }
+
+  :global(main:has(.launch) .hero) {
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1.75rem, 4vw, 3.75rem) 0;
+    gap: 0.9rem;
+  }
+
+  :global(main:has(.launch) .hero > img) {
+    order: 0;
+    width: clamp(4rem, 6vw, 5.5rem);
+    image-rendering: pixelated;
+  }
+
+  :global(main:has(.launch) .hero .stack) {
+    gap: 1.65rem;
+    text-align: center;
+  }
+
+  :global(main:has(.launch) .hero .copy) {
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  :global(main:has(.launch) .hero h1) {
+    font-size: clamp(3.2rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+  }
+
+  :global(main:has(.launch) .hero .tagline) {
+    max-width: 48ch;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  :global(main:has(.launch) .hero .actions) {
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  :global(main:has(.launch) .hero .sl-link-button) {
+    border-radius: 0.5rem;
+    padding: 0.85rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    min-height: 3.25rem;
+  }
+
+  :global(main:has(.launch) .hero .secondary) {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  :global(main:has(.launch) .hero .secondary:hover) {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-text-accent);
+  }
+
+  :global(main:has(.launch) .hero .primary:hover) {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+  }
+
+  :global(main:has(.launch) footer) {
+    margin-top: 2rem;
+  }
+
+  .launch {
+    --gap: clamp(3rem, 8vw, 7rem);
+  }
+
+  .availability {
+    margin: -0.5rem 0 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .preview {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: rgb(24, 25, 28);
+    box-shadow: 0 0 0 1px var(--sl-color-gray-5), 0 12px 32px rgb(0 0 0 / 12%);
+  }
+
+  .preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .launch > .preview {
+    max-width: 66rem;
+    margin: 0 auto var(--gap);
+  }
+
+  .feature,
+  .details {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: clamp(2rem, 6vw, 5.5rem);
+    align-items: center;
+    margin-block: var(--gap);
+  }
+
+  .feature:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+
+  .feature:nth-of-type(even) .preview {
+    order: -1;
+  }
+
+  h2 {
+    color: var(--sl-color-white);
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  section p {
+    margin-top: 1rem;
+    color: var(--sl-color-gray-2);
+    font-size: 1.1rem;
+    line-height: 1.65;
+  }
+
+  section .note {
+    color: var(--sl-color-gray-3);
+    font-size: 0.95rem;
+  }
+
+  .details {
+    padding-top: 3rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    margin-bottom: 0;
+  }
+
+  .details h2 {
+    font-size: 1.65rem;
+  }
+
+  .details p {
+    font-size: 1rem;
+  }
+
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.2rem;
+    margin-top: 1.2rem;
+  }
+
+  .resources a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--sl-color-text-accent);
+    font-weight: 550;
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+
+  .resources a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 50rem) {
+    .feature,
+    .feature:nth-of-type(even),
+    .details {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .feature:nth-of-type(even) .preview {
+      order: 0;
+    }
+
+    .details {
+      gap: 2.5rem;
+    }
+
+    section p {
+      font-size: 1rem;
+    }
+
+    :global(main:has(.launch) .hero .actions) {
+      gap: 0.65rem;
+    }
+  }
+</style>

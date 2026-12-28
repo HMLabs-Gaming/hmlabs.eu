@@ -54,6 +54,10 @@ export default defineConfig({
           slug: "projects",
         },
         {
+          label: "HM Launch",
+          link: "/launch/",
+        },
+        {
           label: "Team",
           slug: "team",
         },

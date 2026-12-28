@@ -4,10 +4,10 @@ export const featuredProjects = {
     href: "/projects/modpacks/hm-basic-play/",
     description: "A lightweight, small optimized daily driver modpack. For everyone and daily use.",
   },
-  greenOres: {
-    title: "JS Green Ores",
-    href: "/projects/resourcepacks/js-green-ores/",
-    description: "These resource packs replace the texture of the desired ore block with a fully green version.",
+  launch: {
+    title: "HM Launch",
+    href: "/launch/",
+    description: "Manage Minecraft Java instances, discover Modrinth projects and customize your launcher on Windows x64.",
   },
   tradeAnalyzer: {
     title: "Villager Trade Analyzer",
