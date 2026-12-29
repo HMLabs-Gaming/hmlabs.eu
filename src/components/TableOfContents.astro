@@ -60,7 +60,8 @@ for (const page of ["index", "installation"]) {
 }
 const editUrl = Astro.locals.starlightRoute.editUrl;
 const source = editUrl?.pathname.split("/edit/")[0].slice(1);
-const repos = (section === "projects" && projects[project]) || [source ?? "HMLabs-Gaming/hmlabs.eu"];
+const repos = section === "launch" ? ["HMLabs-Gaming/hm-launch"] :
+  (section === "projects" && projects[project]) || [source ?? "HMLabs-Gaming/hmlabs.eu"];
 ---
 
 <TableOfContents />

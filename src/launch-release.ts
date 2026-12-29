@@ -1,25 +1,40 @@
 export const repository = "https://github.com/HMLabs-Gaming/hm-launch";
 export const latestRelease = `${repository}/releases/latest`;
+export const architectures = ["x64", "arm64"] as const;
+export const formats = {
+  Windows: { Setup: "setup.exe" },
+  Linux: { AppImage: "AppImage", DEB: "deb", RPM: "rpm" },
+};
 
-export async function getWindowsDownload() {
+export async function getLaunchDownloads() {
+  const downloads = new Map<string, string>();
   try {
-    const response = await fetch(`${latestRelease}/download/latest.json`, {
+    const response = await fetch("https://api.github.com/repos/HMLabs-Gaming/hm-launch/releases/latest", {
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return latestRelease;
+    if (!response.ok) return downloads;
 
-    const metadata = await response.json();
-    const windows = metadata?.platforms?.["windows-x86_64"];
-    if (typeof windows?.url !== "string" || !windows.signature?.trim()) return latestRelease;
+    const release = await response.json();
+    const tag = release.tag_name;
+    if (typeof tag !== "string" || !/^v\d+\.\d+\.\d+-hm\.\d+$/.test(tag) ||
+        !Array.isArray(release.assets) || release.draft || release.prerelease) return downloads;
 
-    const prefix = `${repository}/releases/download/v`;
-    if (!windows.url.startsWith(prefix)) return latestRelease;
-    const match = /^([0-9]+\.[0-9]+\.[0-9]+-hm\.[0-9]+)\/hm-launch-\1-windows-x64-setup\.exe$/.exec(
-      windows.url.slice(prefix.length),
-    );
-    if (match) return windows.url;
+    for (const [platform, packages] of Object.entries(formats)) {
+      for (const arch of architectures) {
+        for (const [format, suffix] of Object.entries(packages)) {
+          const separator = platform === "Windows" ? "-" : ".";
+          const name = `hm-launch-${tag.slice(1)}-${platform.toLowerCase()}-${arch}${separator}${suffix}`;
+          const url = `${repository}/releases/download/${tag}/${name}`;
+          if (release.assets.some((asset: { name: string; browser_download_url: string; state: string }) =>
+            asset?.name === name && asset.browser_download_url === url && asset.state === "uploaded"
+          )) {
+            downloads.set(`${platform}-${arch}-${format}`, url);
+          }
+        }
+      }
+    }
   } catch {
-    // Keep the static page usable when GitHub is unavailable during the build.
+    // The download picker still links to the latest release when GitHub is unavailable.
   }
-  return latestRelease;
+  return downloads;
 }

@@ -3,7 +3,7 @@ import StarlightFooter from "@astrojs/starlight/components/Footer.astro";
 import EditLink from "@astrojs/starlight/components/EditLink.astro";
 ---
 
-{(Astro.url.pathname.startsWith("/projects/infrastructure/") || Astro.url.pathname.startsWith("/open-source/")) ? (
+{(Astro.url.pathname.startsWith("/projects/infrastructure/") || Astro.url.pathname.startsWith("/open-source/") || Astro.url.pathname.startsWith("/launch/docs/")) ? (
   <StarlightFooter />
 ) : (
   <div class="edit-link"><EditLink /></div>

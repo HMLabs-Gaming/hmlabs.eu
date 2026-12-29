@@ -3,7 +3,7 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 export const onRequest = defineRouteMiddleware(({ locals, url }) => {
   const route = locals.starlightRoute;
   const sections = route.sidebar.filter(
-    (entry) => entry.type === "group" && ["Open Source", "Infrastructure"].includes(entry.label),
+    (entry) => entry.type === "group" && ["Open Source", "Infrastructure", "HM Launch Docs"].includes(entry.label),
   );
   const infrastructure = sections.find((entry) => entry.label === "Infrastructure");
 
@@ -17,7 +17,8 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
       if (index < 0) continue;
 
       route.sidebar = [
-        ...route.sidebar.filter((entry) => entry.type === "link" && entry.label === "Projects"),
+        ...route.sidebar.filter((entry) => entry.type === "link" &&
+          entry.label === (section.label === "HM Launch Docs" ? "HM Launch" : "Projects")),
         { ...group, collapsed: false },
       ];
       route.pagination = { prev: pages[index - 1], next: pages[index + 1] };
@@ -25,14 +26,15 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
     }
   }
 
-  const community = sections.find((entry) => entry.label === "Open Source");
-  if (community?.type === "group") {
-    const overview = community.entries.find(
-      (entry) => entry.type === "link" && entry.href === "/open-source/contributing/",
+  for (const section of sections) {
+    if (section.type !== "group" || section === infrastructure) continue;
+    const overview = section.entries.find(
+      (entry) => entry.type === "link" &&
+        entry.href === (section.label === "HM Launch Docs" ? "/launch/docs/" : "/open-source/contributing/"),
     );
     if (overview?.type === "link") {
       route.sidebar = route.sidebar.map((entry) =>
-        entry === community ? { ...overview, label: community.label } : entry,
+        entry === section ? { ...overview, label: section.label } : entry,
       );
     }
   }

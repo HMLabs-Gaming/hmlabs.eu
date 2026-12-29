@@ -7,7 +7,7 @@ export const featuredProjects = {
   launch: {
     title: "HM Launch",
     href: "/launch/",
-    description: "Manage Minecraft Java instances, discover Modrinth projects and customize your launcher on Windows x64.",
+    description: "Manage Minecraft Java instances, discover Modrinth projects and customize your launcher on Windows and Linux.",
   },
   tradeAnalyzer: {
     title: "Villager Trade Analyzer",

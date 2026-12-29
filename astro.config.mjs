@@ -58,6 +58,10 @@ export default defineConfig({
           link: "/launch/",
         },
         {
+          label: "HM Launch Docs",
+          items: [{ autogenerate: { directory: "launch/docs" } }],
+        },
+        {
           label: "Team",
           slug: "team",
         },

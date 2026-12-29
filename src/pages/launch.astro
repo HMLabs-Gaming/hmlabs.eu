@@ -2,7 +2,8 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { getImage } from "astro:assets";
 import { Icon } from "@astrojs/starlight/components";
-import { getWindowsDownload, latestRelease, repository } from "../launch-release";
+import { latestRelease, repository } from "../launch-release";
+import LaunchDownloads from "../components/LaunchDownloads.astro";
 import logo from "../assets/launch/logo.png";
 import home from "../assets/launch/home.webp";
 import discover from "../assets/launch/discover.webp";
@@ -11,11 +12,8 @@ import appearance from "../assets/launch/appearance.webp";
 import skins from "../assets/launch/skins.webp";
 import screenshots from "../assets/launch/screenshots.webp";
 
-const [download, preview] = await Promise.all([
-  getWindowsDownload(),
-  getImage({ src: home, width: 1200, format: "png" }),
-]);
-const description = "HM Launch is an open-source Minecraft Java launcher for Windows x64. Discover Modrinth projects, manage instances and customize your setup.";
+const preview = await getImage({ src: home, width: 1200, format: "png" });
+const description = "HM Launch is an open-source Minecraft Java launcher for Windows and Linux. Discover Modrinth projects, manage instances and customize your setup.";
 const homeAlt = "HM Launch home screen with recent instances, the modpack library and the friends sidebar.";
 const features = [
   {
@@ -60,10 +58,6 @@ const features = [
   hero: {
     image: { file: logo, alt: "" },
     tagline: "Your Minecraft Java instances, modpacks and screenshots in one place.",
-    actions: [
-      { text: download === latestRelease ? "Windows x64 releases" : "Download for Windows x64", link: download, icon: "download" },
-      { text: "View on GitHub", link: repository, icon: "github", variant: "secondary" },
-    ],
   },
   head: [
     { tag: "meta", attrs: { property: "og:type", content: "website" } },
@@ -73,7 +67,8 @@ const features = [
   ],
 }}>
   <div class="launch not-content">
-    <p class="availability">An independent, open-source fork of the Modrinth App</p>
+    <LaunchDownloads />
+    <p class="availability">An independent, open-source fork of the Modrinth App · <a href="/launch/docs/">Documentation</a></p>
     <a class="preview" href={home.src} aria-label="View the full-size HM Launch home screen">
       <img src={home.src} width={home.width} height={home.height} alt={homeAlt} fetchpriority="high" />
     </a>
@@ -100,8 +95,9 @@ const features = [
       </div>
       <div>
         <h2>Installation and updates</h2>
-        <p>Download the Windows x64 setup file and run it. The installer has no Windows Authenticode signature, so SmartScreen may show a warning.</p>
-        <p>HM Launch checks GitHub for updates and verifies them with Tauri’s update signature.</p>
+        <p>On Windows, run the setup file for your processor. The installer has no Windows Authenticode signature, so <a href="/launch/docs/smartscreen/">SmartScreen may show a warning</a>.</p>
+        <p>On Linux, use the AppImage or install the DEB or RPM package for your distribution.</p>
+        <p>On Windows, HM Launch checks GitHub for updates and verifies them with Tauri’s update signature.</p>
         <div class="resources">
           <a href={latestRelease}>Latest release <Icon name="external" /></a>
           <a href={repository}>Source code <Icon name="github" /></a>
@@ -154,33 +150,6 @@ const features = [
     text-wrap: balance;
   }
 
-  :global(main:has(.launch) .hero .actions) {
-    justify-content: center;
-    gap: 0.85rem;
-  }
-
-  :global(main:has(.launch) .hero .sl-link-button) {
-    border-radius: 0.5rem;
-    padding: 0.85rem 1.2rem;
-    font-size: 1rem;
-    font-weight: 600;
-    min-height: 3.25rem;
-  }
-
-  :global(main:has(.launch) .hero .secondary) {
-    border-color: var(--sl-color-gray-4);
-  }
-
-  :global(main:has(.launch) .hero .secondary:hover) {
-    border-color: var(--sl-color-text-accent);
-    color: var(--sl-color-text-accent);
-  }
-
-  :global(main:has(.launch) .hero .primary:hover) {
-    background: var(--sl-color-accent);
-    border-color: var(--sl-color-accent);
-  }
-
   :global(main:has(.launch) footer) {
     margin-top: 2rem;
   }
@@ -194,6 +163,11 @@ const features = [
     text-align: center;
     font-size: 0.9rem;
     color: var(--sl-color-gray-3);
+  }
+
+  .launch p a {
+    color: var(--sl-color-text-accent);
+    text-underline-offset: 0.15em;
   }
 
   .preview {
@@ -309,8 +283,5 @@ const features = [
       font-size: 1rem;
     }
 
-    :global(main:has(.launch) .hero .actions) {
-      gap: 0.65rem;
-    }
   }
 </style>

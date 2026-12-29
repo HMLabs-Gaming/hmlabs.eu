@@ -1,0 +1,40 @@
+---
+title: Windows SmartScreen
+description: Check the official HM Launch installer and decide how to respond to a Windows SmartScreen warning.
+sidebar:
+  order: 3
+---
+
+import illustration from "../../../../assets/launch/smartscreen.png";
+import { Image } from "astro:assets";
+
+Windows may show **Windows protected your PC** when you open the HM Launch installer. The installer has no Windows code-signing certificate, so SmartScreen may show **Unknown publisher**.
+
+## What to do
+
+First, make sure you downloaded the installer from [HM Launch](/launch/) or the [official GitHub releases](https://github.com/HMLabs-Gaming/hm-launch/releases). If you are unsure where the file came from or Windows reports a specific threat, choose **Don't run**.
+
+<a href={illustration.src} aria-label="View the SmartScreen illustration at full size">
+  <Image src={illustration} width={1100} alt="SmartScreen in English. The first arrow points to More info and the second points to Run anyway." />
+</a>
+
+1. Click **More info** to see the file name.
+2. Check that **App** shows the HM Launch setup file you downloaded. Your version and processor type may differ from the example.
+3. If the file matches and you trust the source, click **Run anyway** to open the setup wizard. Otherwise, choose **Don't run**.
+
+If **Run anyway** is missing on a work or school computer, ask your administrator for help.
+
+## Check the installer
+
+<details>
+  <summary>Compare the file with the official release using PowerShell</summary>
+
+  1. Find the matching version on [GitHub Releases](https://github.com/HMLabs-Gaming/hm-launch/releases). Under **Assets**, open `SHA256SUMS.txt` and find the line with your installer's exact filename.
+  2. Open **Windows PowerShell** from the Start menu. Type `Get-FileHash` followed by a space.
+  3. Drag the installer from File Explorer into the PowerShell window to insert its path. Press **Enter**.
+  4. Compare the entire **Hash** value with the 64 characters next to the filename in `SHA256SUMS.txt`. Letter case does not matter.
+
+  If the values differ, choose **Don't run**. A match confirms that the file matches the published release.
+</details>
+
+[Microsoft's SmartScreen guidance](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) · [PowerShell Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash)
