@@ -1,0 +1,22 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import PrivacyPolicy from "../../components/PrivacyPolicy.mdx";
+---
+
+<StarlightPage frontmatter={{
+  title: "Datenschutzerklärung",
+  template: "splash",
+  tableOfContents: false,
+  prev: false,
+  next: false,
+}}>
+  <PrivacyPolicy />
+</StarlightPage>
+
+<style is:global>
+  main:has(.privacy-policy) h1#_top {
+    max-width: 46rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+</style>

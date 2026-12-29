@@ -1,0 +1,13 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import PeoplePage from "../components/PeoplePage.astro";
+---
+
+<StarlightPage frontmatter={{
+  title: "Contact HMLabs",
+  description: "Contact HMLabs by email, join the community on Discord or message Henry Meyer directly.",
+  template: "splash",
+  tableOfContents: false,
+}}>
+  <PeoplePage team={false} />
+</StarlightPage>

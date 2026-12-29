@@ -9,7 +9,6 @@ const redirects = new Map([
   ["/js-green-redstone-ore", "/projects/resourcepacks/js-green-ores/"],
   ["/js-green-iron-ore", "/projects/resourcepacks/js-green-ores/"],
   ["/js-cyan-diamond-ore", "/projects/resourcepacks/js-cyan-ores/"],
-  ["/hmtsync", "/projects/plugins/hmtsync/"],
 ]);
 
 // Only project entry pages get a short URL. Nested guides keep their full paths.
@@ -21,6 +20,12 @@ for (const file of globSync("projects/*/*/index.{md,mdx}", { cwd: docs }).sort()
     throw new Error(`Conflicting project redirects for ${source}`);
   }
   redirects.set(source, destination);
+  if (["modpacks", "resourcepacks", "plugins"].includes(category)) {
+    redirects.set(destination + "installation", "/projects/installation/?project=" + slug);
+  }
+  if (category === "modpacks") {
+    redirects.set(destination + "included-projects", destination);
+  }
 }
 
 export const config = {

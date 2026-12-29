@@ -15,12 +15,14 @@ const platforms = [
 
 const members: {
   name: string;
+  username: string;
   role: string;
   avatar: ImageMetadata;
   links: Partial<Record<(typeof platforms)[number]["key"], string>>;
 }[] = [
   {
-    name: "Henry Meyer (henrymmey)",
+    name: "Henry Meyer",
+    username: "henrymmey",
     role: "Founder & Owner",
     avatar: henryAvatar,
     links: {
@@ -30,7 +32,8 @@ const members: {
     },
   },
   {
-    name: "Raphael (GHOSTGHG)",
+    name: "Raphael",
+    username: "GHOSTGHG",
     role: "Developer",
     avatar: raphaelAvatar,
     links: {
@@ -43,12 +46,13 @@ const members: {
 ---
 
 <ul class="team-list not-content" role="list">
-  {members.map(({ name, role, avatar, links }) => (
+  {members.map(({ name, username, role, avatar, links }) => (
     <li class="member-card">
       <div class="member-profile">
         <Image class="avatar" src={avatar} alt="" width={144} height={144} fit="cover" />
         <div>
           <h2>{name}</h2>
+          <span>@{username}</span>
           <p>{role}</p>
         </div>
       </div>
@@ -76,14 +80,14 @@ const members: {
   }
 
   .team-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 1rem;
     margin: 0;
   }
 
   .member-card {
-    padding: clamp(1rem, 3vw, 1.5rem);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
     border: 1px solid var(--sl-color-gray-5);
     border-radius: 0.75rem;
     background: var(--sl-color-bg-sidebar);
@@ -92,13 +96,14 @@ const members: {
   .member-profile {
     display: flex;
     align-items: center;
+    text-align: left;
     gap: 1rem;
   }
 
   .avatar {
     flex: none;
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 5.5rem;
+    height: 5.5rem;
     border: 1px solid var(--sl-color-gray-5);
     border-radius: 50%;
     object-fit: cover;
@@ -111,18 +116,23 @@ const members: {
 
   h2 {
     color: var(--sl-color-white);
-    font-size: var(--sl-text-xl);
+    font-size: var(--sl-text-2xl);
     line-height: 1.25;
   }
 
   p {
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
   }
 
+  .member-profile span { color: var(--sl-color-gray-3); }
+
   .profile-links {
     display: flex;
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 1rem;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin: 1.25rem 0 0;
@@ -133,8 +143,7 @@ const members: {
     align-items: center;
     gap: 0.45rem;
     min-height: 2.5rem;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--sl-color-gray-5);
+    padding: 0.35rem 0.3rem;
     border-radius: 0.5rem;
     color: var(--sl-color-text);
     font-size: var(--sl-text-sm);
@@ -143,8 +152,13 @@ const members: {
 
   .profile-links a:hover,
   .profile-links a:focus-visible {
-    border-color: var(--sl-color-accent);
+    background: var(--sl-color-bg);
     color: var(--sl-color-white);
+  }
+
+  @media (max-width: 24rem) {
+    .avatar { width: 4rem; height: 4rem; }
+    h2 { font-size: var(--sl-text-xl); }
   }
 
   .profile-links img {

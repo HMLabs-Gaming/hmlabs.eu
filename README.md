@@ -54,8 +54,8 @@ vercel.mjs               Automatic project shortcuts and legacy aliases
 ```
 
 Documentation pages are created below `src/content/docs/`. Their paths become site URLs;
-for example, `src/content/docs/projects/modpacks/hmt-pack/installation.mdx` is available at
-`/projects/modpacks/hmt-pack/installation/`. Add pages to the sidebar in
+for example, `src/content/docs/projects/modpacks/hmt-pack/index.mdx` is available at
+`/projects/modpacks/hmt-pack/`. Add pages to the sidebar in
 `astro.config.mjs` when they should appear in site navigation.
 
 ## Synced documentation

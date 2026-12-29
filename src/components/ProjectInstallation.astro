@@ -1,0 +1,297 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { catalog, categories } from "../project-catalog";
+const projects = catalog.filter(project => project.downloads);
+---
+
+<div class="guide not-content">
+  <noscript>Enable JavaScript to choose a project and see its installation steps.</noscript>
+  <form hidden>
+    <label>Project
+      <select name="project">
+        {Object.entries(categories).map(([category, title]) => {
+          const entries = projects.filter(project => project.category === category);
+          return entries.length > 0 && <optgroup label={title}>
+            {entries.map(project => <option value={project.href.split("/").at(-2)}>{project.title}</option>)}
+          </optgroup>;
+        })}
+      </select>
+    </label>
+    <label>Minecraft version <select name="version"></select></label>
+    <label>Loader <select name="loader"></select></label>
+    <label hidden>Variant <select name="variant"></select></label>
+    <label hidden>Launcher
+      <select name="launcher">
+        <option>HM Launch</option>
+        <option>Modrinth App</option>
+        <option>CurseForge App</option>
+      </select>
+    </label>
+  </form>
+  <div class="steps" aria-live="polite" hidden>
+    <div class="summary">
+      <div>
+        <h2 data-title></h2>
+        <small data-context></small>
+      </div>
+      <a class="file" data-file target="_blank" rel="noopener"><span data-source></span><Icon name="external" /></a>
+    </div>
+    <p class="notice" data-notice></p>
+    <section data-guide="unavailable">
+      <p>This modpack is not available on CurseForge. Use HM Launch or the Modrinth App instead.</p>
+      <div class="alternatives">
+        <button type="button" class="file" data-switch="HM Launch">HM Launch <Icon name="right-arrow" /></button>
+        <button type="button" class="file" data-switch="Modrinth App">Modrinth App <Icon name="right-arrow" /></button>
+      </div>
+    </section>
+    <section data-guide="pack">
+      <ol>
+        <li>On Modrinth, open <strong>Versions</strong> and download the <strong>.mrpack</strong> for Minecraft <strong data-version></strong>. Keep the file in Downloads.</li>
+        <li>In <strong data-launcher></strong>, open <strong>New instance → Upload a modpack</strong> and select the <strong>.mrpack</strong> from Downloads.</li>
+        <li>Wait for the launcher to install Minecraft, the loader and the mods. Select <strong>Play</strong> in your library.</li>
+      </ol>
+    </section>
+    <section data-guide="zip">
+      <ol>
+        <li>On CurseForge, open <strong>Files</strong> and download the ZIP for Minecraft <strong data-version></strong>. Leave it zipped.</li>
+        <li>In the CurseForge App, open <strong>Minecraft → Import → Choose .zip file</strong> and select the archive.</li>
+        <li>Wait for the new profile to appear, then select <strong>Play</strong>.</li>
+      </ol>
+    </section>
+    <section data-guide="curse-mod">
+      <ol>
+        <li>On CurseForge, open <strong>Files</strong> and select the Fabric release for Minecraft <strong data-version></strong>.</li>
+        <li>Choose <strong>Install via App</strong> and open the CurseForge App when prompted.</li>
+        <li>Select your existing Fabric profile or create one for Minecraft <strong data-version></strong>. Confirm the installation.</li>
+        <li data-api>In the profile, choose <strong>Add More Content</strong> and install Fabric API if it is missing.</li>
+        <li>Open your profile and select <strong>Play</strong>.</li>
+      </ol>
+    </section>
+    <section data-guide="mod">
+      <ol>
+        <li>On <strong data-provider></strong>, <span data-platform>open <strong data-tab></strong> and choose the Fabric version for Minecraft <strong data-version></strong>.</span><span data-github>find <code data-name></code> under <strong>Assets</strong>.</span> Save the <strong>.jar</strong> in Downloads.</li>
+        <li>In <strong data-launcher></strong>, open your Fabric instance for Minecraft <strong data-version></strong>. If you need one, create a new <span data-instance>instance</span><span data-profile>profile</span> with that version and select <strong>Fabric</strong> as the loader.</li>
+        <li data-instance>Click the small arrow next to <strong>Add content</strong> and choose <strong>Upload files</strong>. Select the downloaded JAR and click <strong>Open</strong>.</li>
+        <li data-profile>Open the profile menu <strong>⋮ → Open Folder</strong>. Move the downloaded JAR from Downloads into the <code>mods</code> folder.</li>
+        <li data-api>Install <strong>Fabric API</strong> for the same Minecraft version. <span data-instance>Choose <strong>Add content</strong>, search for Fabric API and select <strong>Install</strong>.</span><span data-profile>Use <strong>Add More Content</strong> and search for Fabric API.</span></li>
+        <li>Launch the instance. <span data-command>Try <code>/ec</code> or <code>/wb</code> in a world.</span><span data-scoreboard>Press <code>K</code> in a world to toggle the scoreboard.</span></li>
+      </ol>
+    </section>
+    <section data-guide="resource">
+      <ol>
+        <li>On <strong data-provider></strong>, choose the version for Minecraft <strong data-version></strong> and download the resource pack ZIP.</li>
+        <li>In Minecraft Java Edition, open <strong>Options → Resource Packs → Open Pack Folder</strong>.</li>
+        <li>Copy the ZIP from Downloads into the folder without extracting it.</li>
+        <li>Move the pack to <strong>Selected</strong> and choose <strong>Done</strong>. Move it higher if another pack overrides its textures.</li>
+      </ol>
+    </section>
+    <section data-guide="server">
+      <ol>
+        <li>From the GitHub release, download <code data-name></code> under <strong>Assets</strong>.</li>
+        <li>Use Java 25 and stop the server. <span data-fabric>Install Fabric Loader and Fabric API for the server version.</span><span data-neo>Use a NeoForge server.</span><span data-bukkit>Use Paper, Purpur or Spigot.</span></li>
+        <li>Copy <code data-name></code> into <code data-folder></code> and restart the server.</li>
+        <li data-void>As an operator, run <code>/novoiddamage on</code> and check <code>/novoiddamage status</code>. Protection starts disabled.</li>
+        <li data-command>Try <code>/ec</code> or <code>/wb</code> in-game.</li>
+      </ol>
+    </section>
+    <section data-guide="plugin">
+      <ol>
+        <li>From the GitHub release, download <code data-name></code> under <strong>Assets</strong>.</li>
+        <li>Use Paper <strong data-version></strong> with Java 25. Install <a href="https://www.spigotmc.org/resources/placeholderapi.6245/">PlaceholderAPI</a> and confirm it starts successfully.</li>
+        <li>Stop the server, copy <code data-name></code> into <code>plugins</code> and restart. HMTAPI creates <code>plugins/HMTAPI/config.yml</code>.</li>
+        <li>Check the console for the API address. With default settings, open <code>http://localhost:4567/api/global</code> on the server and check for a JSON response.</li>
+        <li>Review <a href="/projects/plugins/hmtapi/security/">Security</a> before exposing the API. Configure the <a href="/projects/plugins/hmtapi/endpoints/">endpoints</a> and run <code>/hmtapi reload</code>.</li>
+      </ol>
+      <p>To update, back up your configuration and replace the JAR while the server is stopped. To uninstall, remove the JAR and restart.</p>
+    </section>
+    <p data-requirements></p>
+    <a data-project>Project details</a>
+  </div>
+</div>
+
+<script>
+  import { catalog } from "../project-catalog";
+  import { projectWebsites } from "../project-platforms";
+
+  const form = document.querySelector<HTMLFormElement>(".guide form")!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLSelectElement;
+  const project = field("project");
+  const version = field("version");
+  const loader = field("loader");
+  const variant = field("variant");
+  const launcher = field("launcher");
+  const query = new URLSearchParams(location.search);
+  const pick = (select: HTMLSelectElement, value: string | null) => {
+    if ([...select.options].some(option => option.value === value)) select.value = value!;
+  };
+  const options = (select: HTMLSelectElement, values: string[], selected: string | null) => {
+    select.replaceChildren(...[...new Set(values)].map(value => new Option(value)));
+    pick(select, selected);
+    select.parentElement!.hidden = !values.length;
+  };
+  const show = (selector: string, visible: boolean) => {
+    document.querySelectorAll<HTMLElement>(".guide " + selector).forEach(el => el.hidden = !visible);
+  };
+  const write = (selector: string, text: string) => {
+    document.querySelectorAll<HTMLElement>(".guide " + selector).forEach(el => el.textContent = text);
+  };
+
+  function update(initial = false) {
+    const item = catalog.find(entry => entry.href.split("/").at(-2) === project.value)!;
+    const files = item.downloads!;
+    const pack = item.category === "modpacks";
+    const resource = item.category === "resource-packs";
+    const server = item.side === "Server";
+    const app = resource || pack || (item.category === "mods" && !server);
+    options(version, files.flatMap(file => file.versions), initial ? query.get("version") : version.value);
+    const matches = files.filter(file => file.versions.includes(version.value));
+    options(loader, matches.flatMap(file => file.loader ? [file.loader] : []), initial ? query.get("loader") : loader.value);
+    options(variant, resource && matches.length > 1 ? matches.map(file => file.label) : [], initial ? query.get("variant") : variant.value);
+    launcher.parentElement!.hidden = !app;
+    const file = matches.find(file => (!loader.value || file.loader === loader.value) && (!variant.value || file.label === variant.value))!;
+    const curseforge = launcher.value === "CurseForge App";
+    const sites = (projectWebsites[project.value] ?? []).filter(site => !site.variant || site.variant === variant.value);
+    const preferred = curseforge ? "CurseForge" : "Modrinth";
+    const website = app ? sites.find(site => site.name === preferred) ?? sites[0] : undefined;
+    const provider = website?.name ?? "GitHub";
+    const zip = pack && provider === "CurseForge";
+    const unavailable = pack && curseforge && !zip;
+    const guide = pack ? (unavailable ? "unavailable" : zip ? "zip" : "pack") :
+      resource ? "resource" : item.category === "plugins" ? "plugin" : server ? "server" : curseforge && provider === "CurseForge" ? "curse-mod" : "mod";
+    document.querySelectorAll<HTMLElement>("[data-guide]").forEach(el => el.hidden = el.dataset.guide !== guide);
+    const link = document.querySelector<HTMLAnchorElement>("[data-file]")!;
+    link.href = website?.href ?? file.href.replace("/releases/download/", "/releases/tag/").replace(/\/[^/]+$/, "");
+    const name = decodeURIComponent(file.href.split("/").at(-1)!);
+    write("[data-source]", "View on " + provider);
+    write("[data-provider]", provider);
+    write("[data-tab]", provider === "Modrinth" ? "Versions" : "Files");
+    write("[data-context]", [version.value, loader.value, variant.value].filter(Boolean).join(" · "));
+    const notice = unavailable ? "" : pack && provider !== preferred ?
+      "This pack is on CurseForge. Use the CurseForge App to import the ZIP." :
+      app && provider !== preferred ? "This project is available on " + provider + " instead of " + preferred + "." : "";
+    write("[data-notice]", notice);
+    show("[data-notice]", !!notice);
+    show("[data-file], [data-project]", !unavailable);
+    show("[data-platform]", !!website);
+    show("[data-github]", !website);
+    document.querySelector<HTMLAnchorElement>("[data-project]")!.href = item.href;
+    write("[data-title]", item.title);
+    write("[data-version]", version.value);
+    write("[data-name]", name);
+    write("[data-launcher]", launcher.value);
+    write("[data-folder]", loader.value === "Bukkit" ? "plugins" : "mods");
+    show("[data-instance]", !curseforge);
+    show("[data-profile]", curseforge);
+    show("[data-api]", !["hm-inventory-key", "better-ping-display-reforged"].includes(project.value));
+    show("[data-void]", project.value === "no-void-damage");
+    show("[data-command]", project.value === "ecandwbcommand");
+    show("[data-scoreboard]", project.value === "hm-scoreboard-toggle");
+    show("[data-fabric]", loader.value === "Fabric");
+    show("[data-neo]", loader.value === "NeoForge");
+    show("[data-bukkit]", loader.value === "Bukkit");
+    const requirements = project.value === "hm-inventory-key" ? "Use Java 25 and Fabric Loader 0.20.1 or later. Fabric API is optional." :
+      version.value === "26.4.1" && project.value === "attribute-pvp-helper-reforged" ? "Use Java 25, Fabric Loader 0.20.1+ and Fabric API 0.170.0+." :
+      version.value === "26.4.1" && project.value === "hm-scoreboard-toggle" ? "Use Java 25 and Fabric Loader 0.20.1 or later." :
+      version.value === "26.4.1" && project.value === "better-ping-display-reforged" ? "Use Fabric Loader 0.20.0 or later." : "";
+    write("[data-requirements]", requirements);
+    show("[data-requirements]", !!requirements);
+    const params = new URLSearchParams({ project: project.value, version: version.value });
+    if (loader.value) params.set("loader", loader.value);
+    if (variant.value) params.set("variant", variant.value);
+    if (app) params.set("launcher", launcher.value);
+    history.replaceState(null, "", "?" + params);
+  }
+  pick(project, query.get("project"));
+  pick(launcher, query.get("launcher"));
+  update(true);
+  form.hidden = false;
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".alternatives button")) {
+    button.addEventListener("click", () => {
+      launcher.value = button.dataset.switch!;
+      update();
+      launcher.focus();
+    });
+  }
+  document.querySelector<HTMLElement>(".guide .steps")!.hidden = false;
+  form.addEventListener("change", event => {
+    if (event.target === project) version.value = "";
+    update();
+  });
+</script>
+
+<style>
+  .guide form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg-sidebar);
+  }
+  label { font-weight: 600; min-width: 0; }
+  select {
+    display: block;
+    margin-top: 0.35rem;
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+  }
+  .steps { margin-top: 2rem; overflow-wrap: anywhere; }
+  h2 { font-size: 1.65rem; line-height: 1.3; }
+  small { font-size: 1rem; color: var(--sl-color-gray-2); }
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .notice, [data-requirements] {
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--sl-color-text-accent);
+    background: var(--sl-color-bg-sidebar);
+    margin-block: 1.25rem;
+  }
+  .file {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .guide [hidden] { display: none; }
+  .alternatives { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  .alternatives button { border: 0; cursor: pointer; font-family: inherit; font-size: inherit; }
+  [data-guide="unavailable"] { margin-top: 1.5rem; }
+  ol { list-style: none; padding: 0; counter-reset: step; margin-block: 1.5rem; }
+  li { position: relative; counter-increment: step; padding-left: 3rem; min-height: 2rem; }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--sl-color-bg-sidebar);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 50%;
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  li + li { margin-top: 1.4rem; }
+  strong, h2 { color: var(--sl-color-white); }
+  [data-project] { color: var(--sl-color-text-accent); }
+  .file:hover { background: var(--sl-color-accent); }
+  code { color: var(--sl-color-white); }
+</style>

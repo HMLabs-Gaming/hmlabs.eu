@@ -5,42 +5,6 @@ description: RESTful HTTP API for Minecraft servers, configurable through Placeh
 
 import { Aside } from "@astrojs/starlight/components";
 
-<div
-  className="project-badges"
-  style={{ display: "flex", flexWrap: "wrap", gap: "0.25rem" }}
->
-  <a href="https://modrinth.com/project/cWKSbCSq">
-    <img
-      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg"
-      alt="Available on Modrinth"
-    />
-  </a>
-  <a href="https://www.curseforge.com/minecraft/bukkit-plugins/hmtapi">
-    <img
-      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/curseforge_vector.svg"
-      alt="Available on Curseforge"
-    />
-  </a>
-  <a href="https://hangar.papermc.io/HMLabs-Gaming/HMTAPI">
-    <img
-      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/hangar_vector.svg"
-      alt="Available on GitHub"
-    />
-  </a>
-  <a href="https://www.spigotmc.org/resources/hmtapi.139635/">
-    <img
-      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/spigot_vector.svg"
-      alt="Available on SpigotMC"
-    />
-  </a>
-  <a href="https://github.com/TitanSMP/HMTAPI">
-    <img
-      src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg"
-      alt="Available on GitHub"
-    />
-  </a>
-</div>
-
 **Turn your Minecraft server into a REST API.**
 
 HMTAPI exposes your Minecraft server over plain HTTP and answers with JSON. You decide what each
@@ -68,37 +32,10 @@ balance, rank, online status, or anything else another plugin exposes.
   server thread.
 - **Nothing extra to maintain.** HMTAPI ships no third-party libraries and needs no external services.
 
-## Requirements
-
-|                 |                                                                           |
-| --------------- | ------------------------------------------------------------------------- |
-| Server          | Paper 26.3 or newer                                                       |
-| Java            | 25                                                                        |
-| Required plugin | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) |
-
-PlaceholderAPI is a hard requirement. HMTAPI will not enable without it. HMTAPI targets
-`api-version: 26.3` and will not load on older servers.
-
-## Get started
-
-1. Install PlaceholderAPI.
-2. Drop the HMTAPI jar into your `plugins` folder.
-3. Start the server once to generate `plugins/HMTAPI/config.yml`.
-4. Define your endpoints.
-5. Run `/hmtapi reload` in-game.
-
-```bash
-curl http://localhost:4567/api/users/Notch
-```
-
-Continue with [Installation](/projects/plugins/hmtapi/installation) and then
-[Configuring endpoints](/projects/plugins/hmtapi/endpoints).
-
 ## Documentation
 
 | Page                                                        | What it covers                                 |
 | ----------------------------------------------------------- | ---------------------------------------------- |
-| [Installation](/projects/plugins/hmtapi/installation)       | Requirements, install steps, first run         |
 | [Configuration](/projects/plugins/hmtapi/configuration)     | Every setting in `config.yml`                  |
 | [Endpoints](/projects/plugins/hmtapi/endpoints)             | Defining endpoints and the URLs they answer on |
 | [Placeholders](/projects/plugins/hmtapi/placeholders)       | Every value you can put in an endpoint         |
@@ -116,3 +53,5 @@ with HMLabs for TitanSMP.
 ## Links
 
 - License: [GPL-3.0](https://choosealicense.com/licenses/gpl-3.0/)
+
+[Installation guide](/projects/installation/?project=hmtapi)

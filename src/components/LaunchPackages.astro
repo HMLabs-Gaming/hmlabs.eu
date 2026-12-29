@@ -1,9 +1,9 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
-import { architectures, formats, latestRelease } from "../launch-release";
+import { architectures, formats, latestRelease, type LaunchDownload } from "../launch-release";
 
 interface Props {
-  downloads: Map<string, string>;
+  downloads: Map<string, LaunchDownload>;
   overview?: boolean;
 }
 
@@ -27,8 +27,9 @@ const platforms = ["Windows", "macOS", "Linux"] as const;
                 <div class="packages">
                   {packages.map(format => {
                     const key = `${platform}-${arch}-${format}`;
+                    const file = downloads.get(key)!;
                     return (
-                      <a href={downloads.get(key)} data-package={key} aria-label={`Download ${platform} ${arch} ${format}`}>
+                      <a href={file.href} data-package={key} data-version={file.version} data-size={file.size} aria-label={`Download ${platform} ${arch} ${format}`}>
                         {format}<Icon name="download" />
                       </a>
                     );
@@ -40,7 +41,9 @@ const platforms = ["Windows", "macOS", "Linux"] as const;
           {!Array.from(downloads.keys()).some(key => key.startsWith(platform + "-")) && (
             <p><a href={latestRelease}>View downloads on GitHub</a></p>
           )}
-          {platform === "Linux" && <p>Flathub coming soon.</p>}
+          {platform === "Linux" && (
+            <p>Use AppImage for a portable download, DEB for Debian or Ubuntu, or RPM for Fedora. Flathub coming soon.</p>
+          )}
         </>
       )}
     </section>
@@ -48,10 +51,10 @@ const platforms = ["Windows", "macOS", "Linux"] as const;
 </div>
 
 <style>
-  dialog section { display: none; }
-  dialog:has([value="Windows"]:checked) [data-platform="Windows"],
-  dialog:has([value="Linux"]:checked) [data-platform="Linux"],
-  dialog:has([value="macOS"]:checked) [data-platform="macOS"] { display: block; }
+  :global(#downloads) section { display: none; }
+  :global(#downloads:has([value="Windows"]:checked)) [data-platform="Windows"],
+  :global(#downloads:has([value="Linux"]:checked)) [data-platform="Linux"],
+  :global(#downloads:has([value="macOS"]:checked)) [data-platform="macOS"] { display: block; }
 
   .overview {
     display: grid;
@@ -101,10 +104,16 @@ const platforms = ["Windows", "macOS", "Linux"] as const;
     border-color: var(--sl-color-text-accent);
   }
 
+  .packages a[data-recommended] {
+    background: var(--sl-color-text-accent);
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+  }
+
   p { margin-top: 1.25rem; color: var(--sl-color-gray-2); font-size: 0.95rem; }
   p a { color: var(--sl-color-text-accent); }
-  dialog p { text-align: center; }
-  dialog [data-platform="macOS"] p { padding: 2rem 0; font-size: 1.25rem; }
+  :global(#downloads) p { text-align: center; }
+  :global(#downloads) [data-platform="macOS"] p { padding: 2rem 0; font-size: 1.25rem; }
 
   @media (max-width: 64rem) {
     .overview { grid-template-columns: 1fr; }

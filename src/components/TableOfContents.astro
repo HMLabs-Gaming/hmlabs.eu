@@ -4,17 +4,13 @@ import { Icon } from "@astrojs/starlight/components";
 import modrinth from "../assets/badges/modrinth-color.png";
 import curseforge from "../assets/badges/curseforge.svg";
 import hangar from "../assets/badges/hangar-color.png";
+import { projectWebsites } from "../project-platforms";
 
-const platforms = {
-  "modrinth.com": { name: "Modrinth", icon: modrinth.src },
-  "www.curseforge.com": { name: "CurseForge", icon: curseforge.src },
-  "hangar.papermc.io": { name: "Hangar", icon: hangar.src },
+const icons = {
+  Modrinth: modrinth.src,
+  CurseForge: curseforge.src,
+  Hangar: hangar.src,
 };
-
-const guides = import.meta.glob<string>(
-  "../content/docs/projects/*/*/{index,installation}.mdx",
-  { eager: true, query: "?raw", import: "default" },
-);
 
 const projects: Record<string, string[]> = {
   "hm-basic-play": ["HMLabs-Gaming/hm-basic-play"],
@@ -40,24 +36,7 @@ const projects: Record<string, string[]> = {
 };
 
 const [, section, category, project] = Astro.url.pathname.split("/");
-const directory = `../content/docs/projects/${category}/${project}`;
-const links = new Map<string, { name: string; icon: string; variant?: string }>();
-for (const page of ["index", "installation"]) {
-  const content = guides[`${directory}/${page}.mdx`] ?? "";
-  const badges = content.matchAll(/^### (.+)$|<a href="(https:\/\/[^"]+)"|\[!\[Available on [^\]]+\]\([^)]+\)\]\((https:\/\/[^)]+)\)/gm);
-  let variant: string | undefined;
-  for (const [, heading, href, markdownHref] of badges) {
-    if (heading) {
-      variant = heading;
-      continue;
-    }
-    const url = href ?? markdownHref;
-    const host = new URL(url).hostname;
-    if (Object.hasOwn(platforms, host)) {
-      links.set(url, { ...platforms[host as keyof typeof platforms], variant });
-    }
-  }
-}
+const links = section === "projects" ? projectWebsites[project] ?? [] : [];
 const editUrl = Astro.locals.starlightRoute.editUrl;
 const source = editUrl?.pathname.split("/edit/")[0].slice(1);
 const repos = section === "launch" ? ["HMLabs-Gaming/hm-launch"] :
@@ -78,10 +57,10 @@ const repos = section === "launch" ? ["HMLabs-Gaming/hm-launch"] :
       View on GitHub Marketplace
     </a>
   )}
-  {Array.from(links, ([url, platform]) => (
-    <a href={url}>
-      <img src={platform.icon} width="18" height="18" alt="" />
-      {platform.name}{project === "js-green-ores" && ` · ${platform.variant}`}
+  {links.map(({ name, href, variant }) => (
+    <a {href}>
+      <img src={icons[name]} width="18" height="18" alt="" />
+      {name}{variant && ` · ${variant}`}
     </a>
   ))}
 </div>

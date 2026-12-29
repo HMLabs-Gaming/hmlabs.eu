@@ -1,0 +1,13 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import PeoplePage from "../components/PeoplePage.astro";
+---
+
+<StarlightPage frontmatter={{
+  title: "Meet the team",
+  description: "Meet the people behind HMLabs.",
+  template: "splash",
+  tableOfContents: false,
+}}>
+  <PeoplePage team={true} />
+</StarlightPage>

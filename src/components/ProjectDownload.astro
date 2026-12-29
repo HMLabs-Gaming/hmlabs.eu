@@ -1,0 +1,165 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import type { Project } from "../project-catalog";
+import { projectWebsites } from "../project-platforms";
+import modrinth from "../assets/badges/modrinth-color.png";
+import curseforge from "../assets/badges/curseforge.svg";
+import hangar from "../assets/badges/hangar-color.png";
+
+interface Props {
+  project: Project;
+  overview?: boolean;
+}
+
+const { project, overview } = Astro.props;
+const files = project.downloads!;
+const slug = project.href.split("/").at(-2)!;
+const guide = "/projects/installation/?project=" + slug;
+const websites = projectWebsites[slug] ?? [];
+const id = overview ? "download-" + slug : "project-download";
+const icons = { Modrinth: modrinth.src, CurseForge: curseforge.src, Hangar: hangar.src };
+const versions = [...new Set(files.map(file => file.versions[0]))];
+const isPack = project.category === "modpacks";
+const isResource = project.category === "resource-packs";
+---
+
+<a id={overview ? undefined : "download"} class="trigger download" href={overview ? project.href + "#download" : guide} aria-haspopup="dialog" aria-controls={id}>
+  <Icon name="download" size="1.25rem" /> Download
+</a>
+
+<dialog id={id} aria-labelledby={id + "-title"} data-pagefind-ignore>
+  <div class="top">
+    <h2 id={id + "-title"}>Download {project.title}</h2>
+    <form method="dialog">
+      <button aria-label="Close download options"><Icon name="close" size="1.25rem" /></button>
+    </form>
+  </div>
+  {websites.length > 0 && (
+    <div class="options">
+      {websites.map(({ name, href, variant }) => (
+        <a {href}>
+          <img src={icons[name]} alt="" width="20" height="20" />
+          {name}{variant && ` · ${variant}`}
+          <span>Web <Icon name="external" /></span>
+        </a>
+      ))}
+    </div>
+  )}
+  <div class="file-heading">
+    <strong>Direct download</strong>
+    {versions.length > 1 ? (
+      <label>Minecraft
+        <select aria-label="Minecraft version">
+          {versions.map(version => <option>{version}</option>)}
+        </select>
+      </label>
+    ) : !isResource && <span>Minecraft {versions[0]}</span>}
+  </div>
+  <div class="options">
+    {files.map(file => (
+      <div class="files" data-versions={file.versions.join(" ")} data-loader={file.loader} data-version={file.versions[0]} hidden={file.versions[0] !== versions[0]}>
+        <a href={file.href}>
+          <Icon name="download" />
+          {isPack ? "Modrinth .mrpack" : isResource ? (file.label === "Download" ? "Resource pack .zip" : file.label + " .zip") : `${file.loader} .jar`}
+        </a>
+        {file.archive && websites.some(site => site.name === "CurseForge") && <a href={file.archive}><Icon name="download" /> CurseForge .zip</a>}
+      </div>
+    ))}
+  </div>
+  <a class="install" href={guide}>Installation instructions <Icon name="right-arrow" /></a>
+</dialog>
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("dialog[data-pagefind-ignore]")) {
+    const triggers = document.querySelectorAll<HTMLAnchorElement>(dialog.id === "project-download" ? "#download, a[href='#download']" : `[aria-controls="${dialog.id}"]`);
+    for (const trigger of triggers) {
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", dialog.id);
+      trigger.addEventListener("click", event => {
+        event.preventDefault();
+        dialog.showModal();
+      });
+    }
+    const guide = dialog.querySelector<HTMLAnchorElement>(".install")!;
+    const select = dialog.querySelector("select");
+    select?.addEventListener("change", () => {
+      const url = new URL(guide.href);
+      url.searchParams.set("version", select.value);
+      guide.href = url.href;
+      for (const row of dialog.querySelectorAll<HTMLElement>("[data-version]")) {
+        row.hidden = row.dataset.version !== select.value;
+      }
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .trigger, .top, .file-heading, .options a, .install, label, .options span {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .trigger {
+    width: fit-content;
+    margin-top: 1.25rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 0.5rem;
+    color: var(--sl-color-black);
+    background: var(--sl-color-text-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  dialog h2, dialog .options, dialog a { margin: 0; }
+  .trigger:hover { background: var(--sl-color-accent); }
+  dialog {
+    width: min(31rem, calc(100% - 2rem));
+    max-height: 90dvh;
+    margin: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+    box-shadow: var(--sl-shadow-lg);
+  }
+
+  dialog::backdrop { background: var(--sl-color-backdrop-overlay); }
+  .top, .file-heading { justify-content: space-between; }
+  h2 { font-size: 1.35rem; line-height: 1.3; }
+  button, select {
+    background: var(--sl-color-bg-nav);
+    color: inherit;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+  button { display: flex; border: 0; background: transparent; }
+  .options, .files { display: grid; gap: 0.6rem; }
+  .files[hidden] { display: none; }
+  .options a {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    color: var(--sl-color-white);
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .options a:hover, .options a:focus-visible {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-text-accent);
+  }
+  .options span { margin-left: auto; font-size: 0.85rem; color: var(--sl-color-gray-2); }
+  .top + .options, .file-heading, .install { margin-top: 1.25rem; }
+  .file-heading { margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .file-heading span, label { font-size: 0.9rem; color: var(--sl-color-gray-2); }
+  .install { color: var(--sl-color-text-accent); font-size: 0.95rem; }
+</style>

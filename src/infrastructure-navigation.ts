@@ -2,7 +2,8 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 
 export const onRequest = defineRouteMiddleware(({ locals, url }) => {
   const route = locals.starlightRoute;
-  const sections = route.sidebar.filter(
+  const launch = route.sidebar.find((entry) => entry.type === "group" && entry.label === "Launch");
+  const sections = [...route.sidebar, ...(launch?.type === "group" ? launch.entries : [])].filter(
     (entry) => entry.type === "group" && ["Open Source", "Infrastructure", "HM Launch Docs"].includes(entry.label),
   );
   const infrastructure = sections.find((entry) => entry.label === "Infrastructure");
@@ -17,7 +18,7 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
       if (index < 0) continue;
 
       route.sidebar = [
-        ...route.sidebar.filter((entry) => entry.type === "link" &&
+        ...(section.label === "HM Launch Docs" && launch?.type === "group" ? launch.entries : route.sidebar).filter((entry) => entry.type === "link" &&
           entry.label === (section.label === "HM Launch Docs" ? "HM Launch" : "Projects")),
         { ...group, collapsed: false },
       ];
@@ -34,7 +35,11 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
     );
     if (overview?.type === "link") {
       route.sidebar = route.sidebar.map((entry) =>
-        entry === section ? { ...overview, label: section.label } : entry,
+        entry === section ? { ...overview, label: section.label } :
+        entry.label === "Launch" && entry.type === "group" ? {
+          ...entry,
+          entries: entry.entries.map((child) => child.label === section.label ? { ...overview, label: section.label } : child),
+        } : entry,
       );
     }
   }
@@ -48,6 +53,6 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
     return overview?.type === "link" ? [{ ...overview, label: group.label }] : [];
   });
   route.sidebar = route.sidebar.map((entry) =>
-    entry === infrastructure ? { ...infrastructure, entries: links } : entry,
+    entry.label === "Infrastructure" && entry.type === "group" ? { ...infrastructure, entries: links } : entry,
   );
 });

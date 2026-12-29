@@ -90,8 +90,8 @@ Use the page path without the leading slash and without the file extension:
 
 ```js
 {
-  label: "Installation",
-  slug: "projects/modpacks/example-pack/installation",
+  label: "Example Pack",
+  slug: "projects/modpacks/example-pack",
 }
 ```
 
@@ -102,7 +102,7 @@ Keep labels short and use the same hierarchy as the URL. If a section should sta
 Use site-relative links for pages in this site:
 
 ```md
-See the [installation guide](/projects/modpacks/hm-basic-play/installation/).
+See the [installation guide](/projects/installation/?project=hm-basic-play).
 ```
 
 Use full HTTPS URLs for external sites such as CurseForge, Modrinth, GitHub, or launcher downloads. Check that external links point to the intended page before submitting.

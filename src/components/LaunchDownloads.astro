@@ -1,12 +1,17 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
-import { latestRelease, repository } from "../launch-release";
+import { latestRelease, repository, type LaunchDownload } from "../launch-release";
 import LaunchPackages from "./LaunchPackages.astro";
 
-const { downloads } = Astro.props;
+interface Props {
+  catalog?: boolean;
+  downloads: Map<string, LaunchDownload>;
+}
+const { downloads, catalog } = Astro.props;
 const platforms = ["Windows", "macOS", "Linux"];
 ---
 
+{!catalog && <>
 <div class="actions">
   <div class="split">
     <a id="download" href={latestRelease}>
@@ -19,6 +24,17 @@ const platforms = ["Windows", "macOS", "Linux"];
   </div>
   <a class="source" href={repository}>View on GitHub <Icon name="github" size="1.35rem" /></a>
 </div>
+
+<div class="download-info">
+  <span id="release-info" hidden></span>
+  <a href="/launch/docs/installation/">Installation guide</a>
+</div>
+
+<nav class="mobile-actions" aria-label="HM Launch shortcuts" hidden>
+  <button aria-haspopup="dialog" aria-controls="downloads">Download</button>
+  <a href="/launch/docs/">Docs</a>
+</nav>
+</>}
 
 <dialog id="downloads" aria-labelledby="download-title">
   <div class="heading">
@@ -57,7 +73,7 @@ const platforms = ["Windows", "macOS", "Linux"];
   const dialog = document.querySelector<HTMLDialogElement>("#downloads")!;
   const options = document.querySelector<HTMLButtonElement>("#options")!;
   const download = document.querySelector<HTMLAnchorElement>("#download")!;
-  const label = download.querySelector("span")!;
+  const label = download?.querySelector("span")!;
   const notice = document.querySelector<HTMLDialogElement>("#windows-notice")!;
   const status = document.querySelector<HTMLElement>("#download-status")!;
   const retry = document.querySelector<HTMLAnchorElement>("#retry-download")!;
@@ -84,8 +100,28 @@ const platforms = ["Windows", "macOS", "Linux"];
     file.addEventListener("click", startWindowsDownload);
   }
   const open = () => dialog.showModal();
+  const shortcuts = document.querySelector<HTMLElement>(".mobile-actions")!;
+  const heroImage = document.querySelector<HTMLElement>(".launch > .preview")!;
+  const table = document.querySelector<HTMLElement>(".download-table")!;
+  const mobile = window.matchMedia("(max-width: 50rem)");
+  if (shortcuts) {
+    shortcuts.querySelector("button")!.addEventListener("click", open);
+
+  function updateShortcuts() {
+    shortcuts.hidden = !mobile.matches || heroImage.getBoundingClientRect().bottom > 0 ||
+      table.getBoundingClientRect().top <= window.innerHeight;
+  }
+  window.addEventListener("scroll", updateShortcuts, { passive: true });
+  window.addEventListener("resize", updateShortcuts);
+  updateShortcuts();
   options.hidden = false;
   options.addEventListener("click", open);
+  } else {
+    document.querySelector("#launch-picker")?.addEventListener("click", event => {
+      event.preventDefault();
+      open();
+    });
+  }
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
@@ -107,13 +143,13 @@ const platforms = ["Windows", "macOS", "Linux"];
     if (!platform) return;
     const radio = dialog.querySelector<HTMLInputElement>(`input[value="${platform}"]`)!;
     radio.checked = true;
-    const column = document.querySelector<HTMLElement>(`.download-table [data-platform="${platform}"]`);
+    const column = table?.querySelector<HTMLElement>(`[data-platform="${platform}"]`);
     if (column) column.dataset.detected = "true";
     if (platform === "macOS") {
-      label.textContent = "macOS · Coming soon";
+      if (label) label.textContent = "macOS · Coming soon";
       return;
     }
-    label.textContent = `Download for ${platform}`;
+    if (label) label.textContent = `Download for ${platform}`;
     const info = await hints?.getHighEntropyValues(["architecture", "bitness"]).catch(() => undefined);
     const ua = navigator.userAgent + " " + navigator.platform;
     const arch = info?.architecture && info.bitness
@@ -121,13 +157,21 @@ const platforms = ["Windows", "macOS", "Linux"];
       : /aarch64|arm64/i.test(ua) ? "arm64" : /x86_64|amd64|win64|x64|wow64/i.test(ua) ? "x64" : "";
     if (!arch) return;
     const format = platform === "Linux" ? "AppImage" : "Setup";
-    const file = dialog.querySelector<HTMLAnchorElement>(`[data-package="${platform}-${arch}-${format}"]`);
+    const key = `${platform}-${arch}-${format}`;
+    const file = dialog.querySelector<HTMLAnchorElement>(`[data-package="${key}"]`);
     if (!file) return;
+    for (const button of document.querySelectorAll<HTMLAnchorElement>(`[data-package="${key}"]`)) {
+      button.dataset.recommended = "true";
+    }
+    const infoLine = document.querySelector<HTMLElement>("#release-info");
+    if (!infoLine || !download || !label) return;
+    infoLine.textContent = [file.dataset.version, file.dataset.size].filter(Boolean).join(" · ");
+    infoLine.hidden = false;
     download.href = file.href;
     label.textContent = `Download for ${platform} ${arch === "arm64" ? "ARM64" : "x64"}`;
     download.dataset.direct = platform;
   }
-  download.addEventListener("click", event => {
+  download?.addEventListener("click", event => {
     if (download.dataset.direct === "Windows") return startWindowsDownload(event);
     if (download.dataset.direct) return;
     event.preventDefault();
@@ -146,7 +190,7 @@ const platforms = ["Windows", "macOS", "Linux"];
 
   .actions {
     flex-wrap: wrap;
-    margin: 1.65rem auto 1.5rem;
+    margin: 1.65rem auto 0.55rem;
     gap: 0.85rem;
   }
 
@@ -182,6 +226,47 @@ const platforms = ["Windows", "macOS", "Linux"];
   }
 
   [hidden] { display: none; }
+  .download-info {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.8rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+  }
+  .download-info a { color: inherit; text-underline-offset: 0.15rem; }
+  .download-info a:hover { color: var(--sl-color-text-accent); }
+  .mobile-actions {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+    background: var(--sl-color-bg-nav);
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .mobile-actions[hidden] { display: none; }
+  .mobile-actions button, .mobile-actions a {
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0.4rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+  .mobile-actions button {
+    color: var(--sl-color-black);
+    background: var(--sl-color-text-accent);
+    border: 0;
+  }
+  .mobile-actions a {
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-gray-4);
+  }
   button { cursor: pointer; background: transparent; }
   .split a:hover, .split button:hover { background: var(--sl-color-accent); }
 
@@ -204,6 +289,7 @@ const platforms = ["Windows", "macOS", "Linux"];
 
   dialog::backdrop { background: var(--sl-color-backdrop-overlay); }
   .heading { justify-content: space-between; }
+  #downloads .heading > *, #downloads fieldset > label { margin: 0; }
   h2 { font-size: 1.35rem; line-height: 1.25; }
   .heading button { padding: 0.5rem; min-height: 2.5rem; border-color: transparent; }
 

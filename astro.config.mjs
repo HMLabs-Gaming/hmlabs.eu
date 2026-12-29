@@ -53,164 +53,33 @@ export default defineConfig({
           label: "Projects",
           slug: "projects",
         },
+        { label: "Installation", slug: "projects/installation" },
         {
-          label: "HM Launch",
-          link: "/launch/",
-        },
-        {
-          label: "HM Launch Docs",
-          items: [{ autogenerate: { directory: "launch/docs" } }],
-        },
-        {
-          label: "Team",
-          slug: "team",
-        },
-        {
-          label: "Contact",
-          slug: "contact",
+          label: "Launch",
+          items: [
+            { label: "HM Launch", link: "/launch/" },
+            {
+              label: "HM Launch Docs",
+              items: [{ autogenerate: { directory: "launch/docs" } }],
+            },
+          ],
         },
         {
           label: "Modpacks",
           items: [
-            // Each item here is one entry in the navigation menu.
-            {
-              label: "HM Basic Play",
-              collapsed: false,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/modpacks/hm-basic-play",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/modpacks/hm-basic-play/installation",
-                },
-                {
-                  label: "Included Projects",
-                  slug: "projects/modpacks/hm-basic-play/included-projects",
-                },
-              ],
-            },
-            {
-              label: "JS Combat Pro",
-              collapsed: false,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/modpacks/js-combat-pro",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/modpacks/js-combat-pro/installation",
-                },
-                {
-                  label: "Included Projects",
-                  slug: "projects/modpacks/js-combat-pro/included-projects",
-                },
-              ],
-            },
-            {
-              label: "HM Life+",
-              collapsed: true,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/modpacks/hm-lifep",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/modpacks/hm-lifep/installation",
-                },
-                {
-                  label: "Included Projects",
-                  slug: "projects/modpacks/hm-lifep/included-projects",
-                },
-              ],
-            },
-            {
-              label: "JS Performance Core",
-              collapsed: true,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/modpacks/js-performance-core",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/modpacks/js-performance-core/installation",
-                },
-                {
-                  label: "Included Projects",
-                  slug: "projects/modpacks/js-performance-core/included-projects",
-                },
-              ],
-            },
-            {
-              label: "HMT Pack",
-              collapsed: true,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/modpacks/hmt-pack",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/modpacks/hmt-pack/installation",
-                },
-                {
-                  label: "Included Projects",
-                  slug: "projects/modpacks/hmt-pack/included-projects",
-                },
-              ],
-            },
+            { label: "HM Basic Play", slug: "projects/modpacks/hm-basic-play" },
+            { label: "JS Combat Pro", slug: "projects/modpacks/js-combat-pro" },
+            { label: "HM Life+", slug: "projects/modpacks/hm-lifep" },
+            { label: "JS Performance Core", slug: "projects/modpacks/js-performance-core" },
+            { label: "HMT Pack", slug: "projects/modpacks/hmt-pack" },
           ],
         },
         {
           label: "Resource Packs",
           items: [
-            // Each item here is one entry in the navigation menu.
-            {
-              label: "JS Green Ores",
-              collapsed: false,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/resourcepacks/js-green-ores",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/resourcepacks/js-green-ores/installation",
-                },
-              ],
-            },
-            {
-              label: "JS Cyan Ores",
-              collapsed: true,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/resourcepacks/js-cyan-ores",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/resourcepacks/js-cyan-ores/installation",
-                },
-              ],
-            },
-            {
-              label: "JS Removed Crosshair",
-              collapsed: true,
-              items: [
-                {
-                  label: "Overview",
-                  slug: "projects/resourcepacks/js-removed-crosshair",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/resourcepacks/js-removed-crosshair/installation",
-                },
-              ],
-            },
+            { label: "JS Green Ores", slug: "projects/resourcepacks/js-green-ores" },
+            { label: "JS Cyan Ores", slug: "projects/resourcepacks/js-cyan-ores" },
+            { label: "JS Removed Crosshair", slug: "projects/resourcepacks/js-removed-crosshair" },
           ],
         },
         {
@@ -256,10 +125,6 @@ export default defineConfig({
                 {
                   label: "Overview",
                   slug: "projects/plugins/hmtapi",
-                },
-                {
-                  label: "Installation",
-                  slug: "projects/plugins/hmtapi/installation",
                 },
                 {
                   label: "Configuration",
