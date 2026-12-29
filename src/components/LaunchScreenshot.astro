@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  name: "home" | "discover" | "library" | "appearance" | "skins" | "screenshots";
+  alt: string;
+  preview?: string;
+}
+
+const { name, alt, preview } = Astro.props;
+const images = import.meta.glob<ImageMetadata>("../assets/launch/*.webp", {
+  eager: true,
+  import: "default",
+});
+const Wrapper = preview ? "a" : "div";
+---
+
+<div class:list={{ preview }}>
+{["dark", "light"].map(theme => {
+  const suffix = theme === "light" ? "-light" : "";
+  const image = images[`../assets/launch/${name}${suffix}.webp`];
+  return (
+    <Wrapper
+      class={theme === "light" ? "dark:sl-hidden" : "light:sl-hidden"}
+      href={preview ? image.src : undefined}
+      aria-label={preview}
+    >
+      <img
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={alt}
+        loading={name === "home" ? "eager" : "lazy"}
+        fetchpriority={name === "home" ? "high" : "auto"}
+        decoding="async"
+      />
+    </Wrapper>
+  );
+})}
+</div>

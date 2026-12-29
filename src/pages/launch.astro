@@ -2,52 +2,52 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { getImage } from "astro:assets";
 import { Icon } from "@astrojs/starlight/components";
-import { latestRelease, repository } from "../launch-release";
+import { getLaunchDownloads, latestRelease, repository } from "../launch-release";
+import LaunchPackages from "../components/LaunchPackages.astro";
 import LaunchDownloads from "../components/LaunchDownloads.astro";
+import LaunchScreenshot from "../components/LaunchScreenshot.astro";
 import logo from "../assets/launch/logo.png";
 import home from "../assets/launch/home.webp";
-import discover from "../assets/launch/discover.webp";
-import library from "../assets/launch/library.webp";
-import appearance from "../assets/launch/appearance.webp";
-import skins from "../assets/launch/skins.webp";
-import screenshots from "../assets/launch/screenshots.webp";
 
-const preview = await getImage({ src: home, width: 1200, format: "png" });
+const [preview, downloads] = await Promise.all([
+  getImage({ src: home, width: 1200, format: "png" }),
+  getLaunchDownloads(),
+]);
 const description = "HM Launch is an open-source Minecraft Java launcher for Windows and Linux. Discover Modrinth projects, manage instances and customize your setup.";
 const homeAlt = "HM Launch home screen with recent instances, the modpack library and the friends sidebar.";
 const features = [
   {
     title: "Keep each modpack in its own instance",
     text: "Give each setup its own Minecraft version, loader and mods. Group instances in your library, search by name or jump back into a recent game from Home.",
-    image: library,
+    image: "library",
     alt: "The instance library with green controls, custom groups and four installed modpacks.",
   },
   {
     title: "Find your next modpack",
     text: "Browse Modrinth from Discover. Filter by Minecraft version, loader and category, then install a modpack or add individual mods, shaders and resource packs.",
     note: "CurseForge integration is planned and awaiting approval.",
-    image: discover,
+    image: "discover",
     alt: "Discover showing Modrinth modpacks with Install buttons and filters for game version, loader and category.",
   },
   {
     title: "Pick your own colors",
     text: "Choose light, dark or OLED, or follow your system theme. Set a custom accent in Appearance and see it across the launcher.",
-    image: appearance,
+    image: "appearance",
     alt: "Appearance settings with four theme options and the purple accent color picker open.",
   },
   {
     title: "Switch skins before you play",
     text: "Preview a saved skin, rotate the model to check the details or choose a default skin. Add a new look from the same screen.",
-    image: skins,
+    image: "skins",
     alt: "Skin selector with a rotatable character preview, saved skin and default Minecraft skins.",
   },
   {
     title: "Revisit your screenshots",
     text: "Browse your Minecraft captures in one gallery. Search for a screenshot, sort by date or group images from a build or a survival world.",
-    image: screenshots,
+    image: "screenshots",
     alt: "Screenshot gallery with a village at sunset, a nighttime landscape and an underwater build.",
   },
-];
+] as const;
 ---
 
 <StarlightPage frontmatter={{
@@ -67,11 +67,9 @@ const features = [
   ],
 }}>
   <div class="launch not-content">
-    <LaunchDownloads />
+    <LaunchDownloads {downloads} />
     <p class="availability">An independent, open-source fork of the Modrinth App · <a href="/launch/docs/">Documentation</a></p>
-    <a class="preview" href={home.src} aria-label="View the full-size HM Launch home screen">
-      <img src={home.src} width={home.width} height={home.height} alt={homeAlt} fetchpriority="high" />
-    </a>
+    <LaunchScreenshot name="home" alt={homeAlt} preview="View the full-size HM Launch home screen" />
 
     {features.map(({ title, text, image, alt, note }) => (
       <section class="feature">
@@ -80,9 +78,7 @@ const features = [
           <p>{text}</p>
           {note && <p class="note">{note}</p>}
         </div>
-        <a class="preview" href={image.src} aria-label={`View full-size screenshot: ${title}`}>
-          <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
-        </a>
+        <LaunchScreenshot name={image} alt={alt} preview={`View full-size screenshot: ${title}`} />
       </section>
     ))}
 
@@ -104,6 +100,10 @@ const features = [
           <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-only <Icon name="external" /></a>
         </div>
       </div>
+    </section>
+    <section class="download-table" aria-labelledby="all-downloads">
+      <h2 id="all-downloads">Download HM Launch</h2>
+      <LaunchPackages {downloads} overview />
     </section>
   </div>
 </StarlightPage>
@@ -158,6 +158,17 @@ const features = [
     --gap: clamp(3rem, 8vw, 7rem);
   }
 
+  .download-table {
+    margin-block: 3rem 1rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  .download-table h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.65rem;
+  }
+
   .availability {
     margin: -0.5rem 0 2rem;
     text-align: center;
@@ -170,21 +181,25 @@ const features = [
     text-underline-offset: 0.15em;
   }
 
-  .preview {
+  .launch :global(.preview) {
     display: block;
     overflow: hidden;
     border-radius: 0.5rem;
-    background: rgb(24, 25, 28);
+    background: var(--sl-color-bg);
     box-shadow: 0 0 0 1px var(--sl-color-gray-5), 0 12px 32px rgb(0 0 0 / 12%);
   }
 
-  .preview img {
+  :global([data-theme="light"]) .launch :global(.preview) {
+    box-shadow: none;
+  }
+
+  .launch :global(.preview img) {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .launch > .preview {
+  .launch > :global(.preview) {
     max-width: 66rem;
     margin: 0 auto var(--gap);
   }
@@ -202,7 +217,7 @@ const features = [
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   }
 
-  .feature:nth-of-type(even) .preview {
+  .feature:nth-of-type(even) :global(.preview) {
     order: -1;
   }
 
@@ -271,7 +286,7 @@ const features = [
       gap: 1.5rem;
     }
 
-    .feature:nth-of-type(even) .preview {
+    .feature:nth-of-type(even) :global(.preview) {
       order: 0;
     }
 

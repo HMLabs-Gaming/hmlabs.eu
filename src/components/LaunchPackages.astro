@@ -1,0 +1,112 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { architectures, formats, latestRelease } from "../launch-release";
+
+interface Props {
+  downloads: Map<string, string>;
+  overview?: boolean;
+}
+
+const { downloads, overview = false } = Astro.props;
+const platforms = ["Windows", "macOS", "Linux"] as const;
+---
+
+<div class:list={{ overview }}>
+  {platforms.map(platform => (
+    <section data-platform={platform}>
+      {overview && <h3>{platform}</h3>}
+      {platform === "macOS" ? <p>Coming soon</p> : (
+        <>
+          {architectures.map(arch => {
+            const packages = Object.keys(formats[platform]).filter(format =>
+              downloads.has(`${platform}-${arch}-${format}`)
+            );
+            return packages.length > 0 && (
+              <div class="architecture">
+                <strong>{arch === "x64" ? "x64 (Intel / AMD)" : "ARM64"}</strong>
+                <div class="packages">
+                  {packages.map(format => {
+                    const key = `${platform}-${arch}-${format}`;
+                    return (
+                      <a href={downloads.get(key)} data-package={key} aria-label={`Download ${platform} ${arch} ${format}`}>
+                        {format}<Icon name="download" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+          {!Array.from(downloads.keys()).some(key => key.startsWith(platform + "-")) && (
+            <p><a href={latestRelease}>View downloads on GitHub</a></p>
+          )}
+          {platform === "Linux" && <p>Flathub coming soon.</p>}
+        </>
+      )}
+    </section>
+  ))}
+</div>
+
+<style>
+  dialog section { display: none; }
+  dialog:has([value="Windows"]:checked) [data-platform="Windows"],
+  dialog:has([value="Linux"]:checked) [data-platform="Linux"],
+  dialog:has([value="macOS"]:checked) [data-platform="macOS"] { display: block; }
+
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .overview section {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  .overview [data-detected] {
+    border-color: var(--sl-color-text-accent);
+    background: var(--sl-color-bg-nav);
+  }
+
+  .overview [data-detected] h3 { color: var(--sl-color-text-accent); }
+  h3 { font-size: 1.3rem; margin-bottom: 1.25rem; }
+  .architecture + .architecture { margin-top: 1.25rem; }
+  .packages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .packages a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    flex: 1;
+    min-height: 2.75rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .packages a:hover, .packages a:focus-visible {
+    color: var(--sl-color-text-accent);
+    border-color: var(--sl-color-text-accent);
+  }
+
+  p { margin-top: 1.25rem; color: var(--sl-color-gray-2); font-size: 0.95rem; }
+  p a { color: var(--sl-color-text-accent); }
+  dialog p { text-align: center; }
+  dialog [data-platform="macOS"] p { padding: 2rem 0; font-size: 1.25rem; }
+
+  @media (max-width: 64rem) {
+    .overview { grid-template-columns: 1fr; }
+  }
+</style>
