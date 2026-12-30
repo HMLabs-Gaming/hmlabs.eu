@@ -51,6 +51,12 @@ const repos = section === "launch" ? ["HMLabs-Gaming/hm-launch"] :
       {repos.length === 1 ? "View on GitHub" : repo.split("/")[1]}
     </a>
   ))}
+  {section === "projects" && category === "hsmp-sdk" && (
+    <a href="https://www.npmjs.com/package/@hmlabs-gaming/hsmp-sdk">
+      <Icon name="external" size="1.125rem" />
+      View on npm
+    </a>
+  )}
   {section === "projects" && category === "infrastructure" && project === "hangar-publish" && (
     <a href="https://github.com/marketplace/actions/hm-hangar-publish">
       <Icon name="github" size="1.125rem" />

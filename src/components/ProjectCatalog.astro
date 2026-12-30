@@ -63,7 +63,7 @@ const loaders = [...new Set(downloads.flatMap(file => file.loader ? [file.loader
           <div class="heading">
             {icon ? <Image src={icon} width={56} height={56} alt="" /> :
               project.title === "Icon Generator" ? <img src={generator} width="56" height="56" alt="" /> :
-              <span class="symbol"><Icon name={project.title === "Release Workflows" ? "code-branch" : "cloud-download"} size="1.7rem" /></span>}
+              <span class="symbol"><Icon name={project.title === "Hangar Publish" ? "cloud-download" : "code-branch"} size="1.7rem" /></span>}
             <div>
               <h2><a href={project.href}>{project.title}</a></h2>
               <span class="meta">{categories[project.category]}{project.side && ` · ${project.side}`}</span>

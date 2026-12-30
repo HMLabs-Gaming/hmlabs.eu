@@ -4,7 +4,7 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
   const route = locals.starlightRoute;
   const launch = route.sidebar.find((entry) => entry.type === "group" && entry.label === "Launch");
   const sections = [...route.sidebar, ...(launch?.type === "group" ? launch.entries : [])].filter(
-    (entry) => entry.type === "group" && ["Open Source", "Infrastructure", "HM Launch Docs"].includes(entry.label),
+    (entry) => entry.type === "group" && ["Open Source", "Infrastructure", "HM Launch Docs", "HugoSMP SDK"].includes(entry.label),
   );
   const infrastructure = sections.find((entry) => entry.label === "Infrastructure");
 
@@ -31,11 +31,11 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
     if (section.type !== "group" || section === infrastructure) continue;
     const overview = section.entries.find(
       (entry) => entry.type === "link" &&
-        entry.href === (section.label === "HM Launch Docs" ? "/launch/docs/" : "/open-source/contributing/"),
+        entry.href === (section.label === "HugoSMP SDK" ? "/projects/hsmp-sdk/" : section.label === "HM Launch Docs" ? "/launch/docs/" : "/open-source/contributing/"),
     );
     if (overview?.type === "link") {
       route.sidebar = route.sidebar.map((entry) =>
-        entry === section ? { ...overview, label: section.label } :
+        entry.label === section.label ? { ...overview, label: section.label } :
         entry.label === "Launch" && entry.type === "group" ? {
           ...entry,
           entries: entry.entries.map((child) => child.label === section.label ? { ...overview, label: section.label } : child),

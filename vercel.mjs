@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 const docs = fileURLToPath(new URL("./src/content/docs/", import.meta.url));
 const redirects = new Map([
+  ["/hsmp-sdk", "/projects/hsmp-sdk/"],
   ["/projects/launch", "/launch/"],
   ["/js-green-diamond-ore", "/projects/resourcepacks/js-green-ores/"],
   ["/js-green-ancient-debris-ore", "/projects/resourcepacks/js-green-ores/"],

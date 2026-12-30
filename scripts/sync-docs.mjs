@@ -31,6 +31,11 @@ const sources = [
     directory: "projects/infrastructure/icon-generator",
     required: "index setup",
   },
+  {
+    repo: "hsmp-sdk",
+    directory: "projects/hsmp-sdk",
+    required: "index setup secrets data auth connections pay afk errors examples testing troubleshooting",
+  },
 ];
 const local = process.env.HMLABS_DOCS_ROOT;
 const marker = ".hmlabs-generated";
@@ -119,7 +124,7 @@ async function snapshot(repo, work) {
 function rewrite(body, name, files, repo, assets) {
   const edits = [];
   const base = "https://github.com/HMLabs-Gaming/" + repo;
-  const prefix = "/projects/infrastructure/" + repo.toLowerCase() + "/";
+  const prefix = "/" + sources.find(source => source.repo === repo).directory + "/";
   function visit(node) {
     if (node.type === "html") throw Error("Unsupported Markdown in " + name);
     if (node.type === "code") {

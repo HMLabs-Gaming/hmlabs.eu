@@ -163,6 +163,11 @@ export default defineConfig({
           ],
         },
         {
+          label: "HugoSMP SDK",
+          collapsed: true,
+          items: [{ autogenerate: { directory: "projects/hsmp-sdk" } }],
+        },
+        {
           label: "Infrastructure",
           items: [
             {

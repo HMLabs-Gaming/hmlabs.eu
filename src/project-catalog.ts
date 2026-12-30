@@ -7,6 +7,7 @@ export const categories = {
   plugins: "Plugins",
   launcher: "Launcher",
   infrastructure: "Infrastructure",
+  sdk: "SDK",
 };
 
 export type Download = {
@@ -221,5 +222,12 @@ export const catalog: Project[] = [
     href: "/projects/infrastructure/icon-generator/",
     description: "Create HMLabs project icons in your browser.",
     action: { label: "Open Icon Generator", href: "https://icon-generator.hmlabs.eu/" },
+  },
+  {
+    title: "HugoSMP SDK",
+    category: "sdk",
+    href: "/projects/hsmp-sdk/",
+    description: "An unofficial TypeScript SDK for HugoSMP’s Data API, HugoAuth, HugoPay and HugoAFK on Node.js.",
+    action: { label: "View on npm", href: "https://www.npmjs.com/package/@hmlabs-gaming/hsmp-sdk" },
   },
 ];
