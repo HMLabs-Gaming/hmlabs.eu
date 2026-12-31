@@ -5209,7 +5209,7 @@
     {
       "name": "HMLabs-Gaming/hmlabs.eu",
       "branch": "main",
-      "sha": "34db01220ccfd88deb9033e78849fd93492a7d64",
+      "sha": "c6267a0072724dea266180734bace4f1c39601e8",
       "archived": false,
       "template": false,
       "fork": false,
@@ -5225,7 +5225,19 @@
       "documents": [
         {
           "name": "LICENSE",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/34db01220ccfd88deb9033e78849fd93492a7d64/LICENSE"
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/LICENSE"
+        },
+        {
+          "name": "data/licenses.generated.json",
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/data/licenses.generated.json"
+        },
+        {
+          "name": "scripts/license-schema.mjs",
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/scripts/license-schema.mjs"
+        },
+        {
+          "name": "src/pages/open-source/licenses.astro",
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/src/pages/open-source/licenses.astro"
         }
       ],
       "chain": [],
@@ -9394,14 +9406,27 @@
         {
           "name": "smol-toml",
           "type": "npm",
-          "version": "1.9.0",
+          "version": "^1.9.1",
+          "scopes": [
+            "dependencies"
+          ],
+          "evidence": [
+            "package.json"
+          ],
+          "href": "https://www.npmjs.com/package/smol-toml"
+        },
+        {
+          "name": "smol-toml",
+          "type": "npm",
+          "version": "1.9.1",
           "scopes": [
             "locked"
           ],
           "evidence": [
             "package-lock.json"
           ],
-          "href": "https://www.npmjs.com/package/smol-toml"
+          "href": "https://www.npmjs.com/package/smol-toml",
+          "license": "BSD-3-Clause"
         },
         {
           "name": "source-map-js",
@@ -9826,14 +9851,27 @@
         {
           "name": "zod",
           "type": "npm",
-          "version": "4.6.5",
+          "version": "^4.6.7",
+          "scopes": [
+            "dependencies"
+          ],
+          "evidence": [
+            "package.json"
+          ],
+          "href": "https://www.npmjs.com/package/zod"
+        },
+        {
+          "name": "zod",
+          "type": "npm",
+          "version": "4.6.7",
           "scopes": [
             "locked"
           ],
           "evidence": [
             "package-lock.json"
           ],
-          "href": "https://www.npmjs.com/package/zod"
+          "href": "https://www.npmjs.com/package/zod",
+          "license": "MIT"
         },
         {
           "name": "zwitch",
