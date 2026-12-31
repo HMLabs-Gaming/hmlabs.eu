@@ -5209,7 +5209,7 @@
     {
       "name": "HMLabs-Gaming/hmlabs.eu",
       "branch": "main",
-      "sha": "59df9258c6cc6296b36698fb02df49a6863219df",
+      "sha": "98b1565776c519c51eb318b83e0fdc787964db6d",
       "archived": false,
       "template": false,
       "fork": false,
@@ -5225,7 +5225,7 @@
       "documents": [
         {
           "name": "LICENSE",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/59df9258c6cc6296b36698fb02df49a6863219df/LICENSE"
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/98b1565776c519c51eb318b83e0fdc787964db6d/LICENSE"
         }
       ],
       "chain": [],
