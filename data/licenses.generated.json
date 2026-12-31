@@ -5209,7 +5209,7 @@
     {
       "name": "HMLabs-Gaming/hmlabs.eu",
       "branch": "main",
-      "sha": "c6267a0072724dea266180734bace4f1c39601e8",
+      "sha": "59df9258c6cc6296b36698fb02df49a6863219df",
       "archived": false,
       "template": false,
       "fork": false,
@@ -5225,19 +5225,7 @@
       "documents": [
         {
           "name": "LICENSE",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/LICENSE"
-        },
-        {
-          "name": "data/licenses.generated.json",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/data/licenses.generated.json"
-        },
-        {
-          "name": "scripts/license-schema.mjs",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/scripts/license-schema.mjs"
-        },
-        {
-          "name": "src/pages/open-source/licenses.astro",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/c6267a0072724dea266180734bace4f1c39601e8/src/pages/open-source/licenses.astro"
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/59df9258c6cc6296b36698fb02df49a6863219df/LICENSE"
         }
       ],
       "chain": [],
@@ -26174,32 +26162,12 @@
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/pages/%5Btype%5D/%5Bproject%5D/settings/license.vue"
         },
         {
-          "name": "apps/frontend/src/pages/admin/servers/notices.vue",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/pages/admin/servers/notices.vue"
-        },
-        {
-          "name": "apps/frontend/src/pages/legal/copyright.vue",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/pages/legal/copyright.vue"
-        },
-        {
-          "name": "apps/frontend/src/pages/moderation/copyright-archives.vue",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/pages/moderation/copyright-archives.vue"
-        },
-        {
-          "name": "apps/frontend/src/utils/license-messages.ts",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/utils/license-messages.ts"
-        },
-        {
           "name": "apps/labrinth/LICENSE.txt",
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/labrinth/LICENSE.txt"
         },
         {
           "name": "apps/labrinth/fixtures/license.sql",
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/labrinth/fixtures/license.sql"
-        },
-        {
-          "name": "apps/labrinth/src/database/models/copyright_archive_item.rs",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/labrinth/src/database/models/copyright_archive_item.rs"
         },
         {
           "name": "apps/labrinth/src/validate/project/license.rs",
@@ -26220,10 +26188,6 @@
         {
           "name": "packages/assets/LICENSE",
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/assets/LICENSE"
-        },
-        {
-          "name": "packages/assets/icons/copyright.svg",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/assets/icons/copyright.svg"
         },
         {
           "name": "packages/async-minecraft-ping/LICENSE-APACHE",
@@ -26266,10 +26230,6 @@
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/modrinth-sandbox/LICENSE-MIT"
         },
         {
-          "name": "packages/modrinth-sandbox/agent/obfuscation/licenses/README.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/modrinth-sandbox/agent/obfuscation/licenses/README.md"
-        },
-        {
           "name": "packages/toasty/LICENSE",
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/toasty/LICENSE"
         },
@@ -26282,16 +26242,8 @@
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/ui/LICENSE"
         },
         {
-          "name": "packages/ui/src/utils/notices.ts",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/ui/src/utils/notices.ts"
-        },
-        {
           "name": "packages/utils/LICENSE",
           "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/utils/LICENSE"
-        },
-        {
-          "name": "packages/utils/licenses.ts",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/utils/licenses.ts"
         }
       ],
       "chain": [],
