@@ -38,19 +38,31 @@ function git(cwd, ...args) {
 const safe = name => /^[\w.-]+\/[\w.-]+$/.test(name) && !name.split("/").some(part => [".",".."].includes(part));
 const source = (repo, sha, name) => "https://github.com/" + repo + "/blob/" + sha + "/" + name.split("/").map(encodeURIComponent).join("/");
 const relevant = /(?:^|\/)(?:licen[cs]e[^/]*|copying[^/]*|notice[^/]*|copyright[^/]*|readme(?:\.md)?|pack\.toml|index\.toml|[^/]+\.pw\.toml|modrinth\.index\.json|manifest\.json|package(?:-lock)?\.json|cargo\.(?:lock|toml)|[^/]+\.gradle(?:\.kts)?|gradle\.properties|libs\.versions\.toml|pom\.xml|go\.mod|go\.sum|pnpm-lock\.yaml|yarn\.lock|bun\.lock)$/i;
+const legalDocument = /(?:^|\/)(?:licen[cs]e(?:[-_.][a-z0-9-]+)?|copying|notice|copyright)(?:\.(?:md|txt|rst))?$/i;
+
+// Keep the last real website revision when a refresh only changed the catalog.
+function websiteRevision(dir, sha) {
+  const parent = git(dir, "rev-list", "--parents", "-1", sha).trim().split(" ")[1];
+  if (!parent) return sha;
+  const changes = git(dir, "diff", "--name-only", parent, sha).trim();
+  return changes === file ? parent : sha;
+}
+
 function snapshot(repo, ref = "refs/heads/" + repo.default_branch) {
   const name = repo.full_name;
   if (!safe(name) || repo.private || repo.visibility !== "public") throw Error("Invalid public repository");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hmlabs-license-"));
   try {
     git(dir, "init", "--bare", "-q");
-    git(dir, "fetch", "--quiet", "--depth=1", "--no-tags", "https://github.com/" + name + ".git", ref);
-    const sha = git(dir, "rev-parse", "FETCH_HEAD").trim();
+    const website = name === org + "/hmlabs.eu";
+    git(dir, "fetch", "--quiet", website ? "--depth=2" : "--depth=1", "--no-tags", "https://github.com/" + name + ".git", ref);
+    const head = git(dir, "rev-parse", "FETCH_HEAD").trim();
+    const sha = website ? websiteRevision(dir, head) : head;
     const files = {};
     const blobs = [];
     for (const entry of git(dir, "ls-tree", "-rlz", sha).split("\0")) {
       const match = /^100644 blob ([a-f0-9]{40}) +(\d+)\t(.+)$/.exec(entry);
-      if (!match || !relevant.test(match[3]) || match[3].includes("\\") || match[3].split("/").includes("..")) continue;
+      if (!match || match[3] === file || !relevant.test(match[3]) || match[3].includes("\\") || match[3].split("/").includes("..")) continue;
       if (+match[2] > 16000000) throw Error("Oversized metadata file");
       blobs.push([match[1], match[3]]);
     }
@@ -101,7 +113,7 @@ function licenses(repo) {
   const documents = [];
   const copyrights = new Set();
   for (const [name, text] of Object.entries(repo.files)) {
-    if (!/(^|\/)(licen[cs]e|notice|copyright|copying)/i.test(name)) continue;
+    if (!legalDocument.test(name)) continue;
     documents.push({ name, href: source(repo.full_name, repo.sha, name) });
     for (const line of text.split(/\r?\n/)) {
       if (/^\s*(copyright\s*(?:\(c\)|©|\d)|©)/i.test(line) && line.length < 400) copyrights.add(line.trim());
