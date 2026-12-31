@@ -42,10 +42,13 @@ const legalDocument = /(?:^|\/)(?:licen[cs]e(?:[-_.][a-z0-9-]+)?|copying|notice|
 
 // Keep the last real website revision when a refresh only changed the catalog.
 function websiteRevision(dir, sha) {
-  const parent = git(dir, "rev-list", "--parents", "-1", sha).trim().split(" ")[1];
-  if (!parent) return sha;
-  const changes = git(dir, "diff", "--name-only", parent, sha).trim();
-  return changes === file ? parent : sha;
+  const revisions = git(dir, "rev-list", "--first-parent", sha).trim().split("\n");
+  for (const [index, revision] of revisions.entries()) {
+    const parent = revisions[index + 1];
+    if (!parent || git(dir, "diff", "--name-only", parent, revision).trim() !== file) {
+      return revision;
+    }
+  }
 }
 
 function snapshot(repo, ref = "refs/heads/" + repo.default_branch) {
@@ -55,7 +58,7 @@ function snapshot(repo, ref = "refs/heads/" + repo.default_branch) {
   try {
     git(dir, "init", "--bare", "-q");
     const website = name === org + "/hmlabs.eu";
-    git(dir, "fetch", "--quiet", website ? "--depth=2" : "--depth=1", "--no-tags", "https://github.com/" + name + ".git", ref);
+    git(dir, "fetch", "--quiet", website ? "--depth=8" : "--depth=1", "--no-tags", "https://github.com/" + name + ".git", ref);
     const head = git(dir, "rev-parse", "FETCH_HEAD").trim();
     const sha = website ? websiteRevision(dir, head) : head;
     const files = {};
