@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "sync:docs": "node scripts/sync-docs.mjs",
+    "sync:licenses": "node scripts/sync-licenses.mjs",
     "dev": "npm run sync:docs && astro dev --background",
     "start": "npm run dev",
     "build": "npm run sync:docs && astro build",
@@ -17,6 +18,8 @@
     "astro": "^7.2.10",
     "js-yaml": "^4.3.2",
     "mdast-util-from-markdown": "^2.0.3",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "smol-toml": "^1.9.1",
+    "zod": "^4.6.7"
   }
 }

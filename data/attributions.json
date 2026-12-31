@@ -1,0 +1,28 @@
+{
+  "attribute-pvp-helper": [
+    {
+      "name": "Attribute PVP Helper",
+      "author": "ViratS-best",
+      "href": "https://modrinth.com/project/D7LBHzLK",
+      "evidence": "README.md",
+      "match": "D7LBHzLK"
+    }
+  ],
+  "HMTAPI": [
+    {
+      "name": "APIMachine",
+      "href": "https://modrinth.com/project/9eIn1bYM",
+      "evidence": "README.md",
+      "match": "9eIn1bYM"
+    }
+  ],
+  "hsmp-sdk": [
+    {
+      "name": "HugoSMP OpenAPI schema",
+      "href": "https://www.hugosmp.net/websites/openapi.json",
+      "evidence": "README.md",
+      "match": "openapi.json",
+      "note": "Derived type declarations. The schema does not declare a license."
+    }
+  ]
+}

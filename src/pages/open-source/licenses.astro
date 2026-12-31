@@ -1,0 +1,147 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import data from "../../../data/licenses.generated.json";
+
+const { projects, upstreams } = data;
+const repos = new Map([...projects, ...upstreams].map(repo => [repo.name, repo]));
+const source = (repo, file) => "https://github.com/" + repo.name + "/blob/" + repo.sha + "/" +
+  file.split("/").map(encodeURIComponent).join("/");
+const title = "Licenses & Attributions";
+---
+
+<StarlightPage frontmatter={{ title, description: "Licenses, upstream projects and third-party software in public HMLabs repositories.", tableOfContents: false, prev: false, next: false }}>
+  <div class="catalog not-content">
+    <p>Explore the public HMLabs repositories and their sources. This overview does not replace the licenses, copyright notices or distribution terms included with each release.</p>
+    <form role="search">
+      <label>Search <input type="search" placeholder="Project, author, package or license" /></label>
+      <label>Show
+        <select>
+          <option value="all">All projects</option>
+          <option value="fork">Forks and derived work</option>
+          <option value="pack">Modpacks</option>
+          <option value="unknown">Unknown project licenses</option>
+          <option value="archived">Archived</option>
+        </select>
+      </label>
+    </form>
+    <h2>Project licenses</h2>
+    <p role="status">{projects.length} public repositories</p>
+    {projects.map(project => (
+      <details class="project" data-fork={project.fork || project.origins.length > 0}
+        data-pack={project.pack.length > 0} data-unknown={!project.licenses.length} data-archived={project.archived}>
+        <summary>
+          <strong>{project.name.split("/")[1]}</strong>
+          <span>{[project.archived && "Archived", project.template && "Template", project.fork && "Fork", project.licenses.join(" · ") || "Unknown license"].filter(Boolean).join(" · ")}</span>
+        </summary>
+        <div class="body">
+          <a href={"https://github.com/" + project.name}>{project.name}</a>
+          {" · "}<a href={"https://github.com/" + project.name + "/tree/" + project.sha}>{project.branch} @ {project.sha.slice(0, 8)}</a>
+          {!project.licenses.length && <p>License unknown. Check the original repository for terms.</p>}
+          <div class="documents">
+            {project.documents.map(doc => <a href={doc.href}>{doc.name}</a>)}
+          </div>
+          {project.copyrights.map(line => <p class="copyright">{line}</p>)}
+          {(project.fork || project.origins.length > 0) && <>
+            <h3>Attributions &amp; fork lineage</h3>
+            {project.chain.map((name, index) => {
+              const upstream = repos.get(name)!;
+              return <div class="origin">
+                <small>{index === 0 ? "Direct parent" : "Earlier upstream"}</small>
+                <a href={"https://github.com/" + name}>{name}</a>
+                {" · "}<a href={"https://github.com/" + name + "/tree/" + upstream.sha}>{upstream.branch} @ {upstream.sha.slice(0, 8)}</a>
+                <p>{upstream.licenses.join(" · ") || "Unknown license"}</p>
+                <div class="documents">{upstream.documents.map(doc => <a href={doc.href}>{doc.name}</a>)}</div>
+                {upstream.copyrights.map(line => <p class="copyright">{line}</p>)}
+              </div>;
+            })}
+            {project.incomplete && <p>Incomplete lineage. The remaining origin could not be verified.</p>}
+            {project.incomplete && project.source && <a href={"https://github.com/" + project.source}>Reported source</a>}
+            {project.origins.map(origin => <div class="origin">
+              <a href={origin.href}>{origin.name}</a> · <a href={origin.evidence}>Attribution in README</a>
+              <p>{"author" in origin ? origin.author : "authors" in origin ? origin.authors.join(", ") : "Author unknown"} · {"license" in origin && origin.license || "Unknown license"}</p>
+              {"note" in origin && <p>{origin.note}</p>}
+            </div>)}
+          </>}
+          {(project.pack.length > 0 || project.dependencies.length > 0) && <h3>Third-party software</h3>}
+          {project.pack.length > 0 && <details class="list">
+            <summary>Modpack contents ({project.pack.length})</summary>
+            {project.pack.map(entry => <div class="item">
+              <strong>{"title" in entry && entry.title || entry.name}</strong>
+              <span>{entry.provider} · {entry.kind} · {entry.optional ? "Optional" : "Listed"} · {entry.side}</span>
+              <span>{entry.distributions.join(", ")} · {entry.pack}</span>
+              <span>{entry.id} / {entry.version} · {entry.filename}</span>
+              <span>{"authors" in entry && entry.authors.join(", ") || "Author unknown"} · {"license" in entry && entry.license || "Unknown license"}</span>
+              <div class="documents">
+                {"href" in entry && <a href={entry.href}>{entry.provider === "CurseForge" ? "Search CurseForge" : "Project"}</a>}
+                {entry.evidence.map(file => <a href={source(project,file)}>{file}</a>)}
+              </div>
+            </div>)}
+          </details>}
+          {project.dependencies.length > 0 && <details class="list">
+            <summary>Declared and locked packages ({project.dependencies.length})</summary>
+            {project.dependencies.map(dep => <div class="item">
+              <strong>{"href" in dep ? <a href={dep.href}>{dep.name}</a> : dep.name}</strong>
+              <span>{dep.type} · {dep.version} · {dep.scopes.join(", ")}</span>
+              <span>{"license" in dep && dep.license || "Unknown license"}</span>
+              <div class="documents">{dep.evidence.map(file => <a href={source(project,file)}>{file}</a>)}</div>
+            </div>)}
+          </details>}
+        </div>
+      </details>
+    ))}
+    <h2>Coverage</h2>
+    <p>Repository terms are scoped to the linked files. Modpack entries come from pack indexes. Modrinth licenses and team names reflect current project metadata. CurseForge IDs come from the manifests. Package declarations and lockfiles may include development tools and transitive dependencies. They do not establish which files ship in a release.</p>
+    <p>Unknown means the available metadata did not establish the terms. Check each release for bundled libraries, assets, overrides and any additional notices.</p>
+  </div>
+</StarlightPage>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".catalog form")!;
+  const input = form.querySelector("input")!;
+  const filter = form.querySelector("select")!;
+  const cards = [...document.querySelectorAll<HTMLElement>(".project")].map(card => ({
+    card, text: card.textContent!.toLowerCase(),
+    items: [...card.querySelectorAll<HTMLElement>(".item")].map(item => ({ item, text: item.textContent!.toLowerCase() })),
+  }));
+  function search() {
+    const term = input.value.trim().toLowerCase();
+    let count = 0;
+    for (const {card, text, items} of cards) {
+      card.hidden = !text.includes(term) || (filter.value !== "all" && card.dataset[filter.value] !== "true");
+      if (card.hidden) continue;
+      count++;
+      const projectMatch = card.querySelector("summary")!.textContent!.toLowerCase().includes(term);
+      const dependencyMatch = items.some(item => item.text.includes(term));
+      for (const {item, text} of items) item.hidden = !projectMatch && dependencyMatch && !text.includes(term);
+      card.toggleAttribute("open", !!term);
+      for (const list of card.querySelectorAll(".list")) {
+        list.toggleAttribute("open", !!term && !projectMatch && !!list.querySelector(".item:not([hidden])"));
+      }
+    }
+    document.querySelector('[role="status"]')!.textContent = count + (count === 1 ? " public repository" : " public repositories");
+  }
+  form.addEventListener("submit", event => event.preventDefault());
+  input.addEventListener("input", search);
+  filter.addEventListener("change", search);
+</script>
+
+<style>
+  .catalog { overflow-wrap: anywhere; }
+  form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; margin-block: 1.5rem; }
+  label { font-weight: 600; }
+  input, select { display: block; width: 100%; padding: 0.65rem; margin-top: 0.35rem; background: var(--sl-color-bg-nav); color: var(--sl-color-white); border: 1px solid var(--sl-color-gray-4); border-radius: 0.5rem; }
+  h2, h3 { margin: 1.75rem 0 0.5rem; color: var(--sl-color-white); }
+  p { margin: 0.6rem 0; }
+  .project { margin-block: 0.75rem; background: var(--sl-color-bg-sidebar); border: 1px solid var(--sl-color-gray-5); border-radius: 0.6rem; }
+  summary { cursor: pointer; padding: 1rem; color: var(--sl-color-white); }
+  summary span, .item span, small { display: block; color: var(--sl-color-gray-2); font-size: 0.9rem; }
+  summary span { margin-left: 1.2rem; }
+  .body { padding: 0 1rem 1rem; }
+  .documents { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-block: 0.5rem; }
+  .copyright { font-size: 0.9rem; }
+  .origin { padding-left: 1rem; border-left: 2px solid var(--sl-color-gray-4); margin-block: 1rem; }
+  .list { border-top: 1px solid var(--sl-color-gray-5); }
+  .item { padding: 0.85rem 0; border-top: 1px solid var(--sl-color-gray-5); }
+  a { color: var(--sl-color-text-accent); }
+  :focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 3px; }
+</style>

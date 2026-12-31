@@ -58,6 +58,21 @@ for example, `src/content/docs/projects/modpacks/hmt-pack/index.mdx` is availabl
 `/projects/modpacks/hmt-pack/`. Add pages to the sidebar in
 `astro.config.mjs` when they should appear in site navigation.
 
+## License catalog
+
+Run `npm run sync:licenses` with Node 24 and Git to update `data/licenses.generated.json`.
+The website reads this snapshot at build time. The daily workflow collects public
+default-branch snapshots and commits only changed catalog data on main. A Git-connected
+Vercel project can build that commit automatically. Check branch protection and
+GitHub Actions write permissions before enabling the workflow.
+
+Add documented origins to `data/attributions.json` with the original URL and a matching
+repository evidence file. Review any coverage reduction before replacing a snapshot.
+The catalog covers indexed pack files and statically readable dependency declarations.
+CurseForge IDs lack verified author and license metadata. Dynamic Gradle expressions,
+bundled files, release-only assets, unindexed overrides and transitive licenses may
+require separate review. Check the original distribution notices for each release.
+
 ## Synced documentation
 
 `npm run dev` and `npm run build` first run `npm run sync:docs`. Git fetches a

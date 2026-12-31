@@ -190,7 +190,10 @@ export default defineConfig({
         {
           label: "Open Source",
           collapsed: true,
-          items: [{ autogenerate: { directory: "open-source" } }],
+          items: [
+            { autogenerate: { directory: "open-source" } },
+            { label: "Licenses & Attributions", link: "/open-source/licenses/" },
+          ],
         },
       ],
     }),
