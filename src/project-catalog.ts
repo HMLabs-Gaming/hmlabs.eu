@@ -111,6 +111,13 @@ export const catalog: Project[] = [
     downloads: pack("hmt-pack", ["26.2-2.1.2"], true),
   },
   {
+    title: "HM World Host",
+    category: "mods",
+    href: "/projects/mods/hm-world-host/",
+    description: "Invite friends into a Minecraft Java Edition world from the pause menu. Hosting is currently restricted to approved test networks.",
+    action: { label: "View on GitHub", href: "https://github.com/HMLabs-Gaming/hm-world-host" },
+  },
+  {
     title: "HM Inventory Key",
     category: "mods",
     side: "Client",

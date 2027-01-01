@@ -6,6 +6,8 @@ dist/
 /src/content/docs/projects/infrastructure/hangar-publish/
 /src/content/docs/projects/infrastructure/icon-generator/
 /src/content/docs/projects/hsmp-sdk/
+/src/content/docs/projects/mods/hm-world-host/
+/public/api/world-host/relays.json
 /src/content/docs/projects/infrastructure/.sync-*/
 /src/content/docs/open-source/
 /src/content/docs/.sync-*/

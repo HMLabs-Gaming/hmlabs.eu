@@ -5207,6 +5207,2526 @@
       "pack": []
     },
     {
+      "name": "HMLabs-Gaming/hm-world-host",
+      "branch": "rererewrite",
+      "sha": "422ca6ba845663ca37bf3ecdeba789cf61cd7393",
+      "archived": false,
+      "template": false,
+      "fork": true,
+      "licenses": [
+        "MIT"
+      ],
+      "copyrights": [
+        "Copyright (c) 2024 Skye"
+      ],
+      "documents": [
+        {
+          "name": "LICENSE",
+          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/422ca6ba845663ca37bf3ecdeba789cf61cd7393/LICENSE"
+        },
+        {
+          "name": "relay/LICENSE-APACHE",
+          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/422ca6ba845663ca37bf3ecdeba789cf61cd7393/relay/LICENSE-APACHE"
+        },
+        {
+          "name": "relay/LICENSE-MIT",
+          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/422ca6ba845663ca37bf3ecdeba789cf61cd7393/relay/LICENSE-MIT"
+        }
+      ],
+      "chain": [
+        "vgskye/e4mc-minecraft-architectury"
+      ],
+      "incomplete": false,
+      "source": "vgskye/e4mc-minecraft-architectury",
+      "origins": [],
+      "dependencies": [
+        {
+          "name": "aho-corasick",
+          "type": "Cargo",
+          "version": "1.1.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/aho-corasick"
+        },
+        {
+          "name": "anstream",
+          "type": "Cargo",
+          "version": "0.6.21",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/anstream"
+        },
+        {
+          "name": "anstyle-parse",
+          "type": "Cargo",
+          "version": "0.2.7",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/anstyle-parse"
+        },
+        {
+          "name": "anstyle-query",
+          "type": "Cargo",
+          "version": "1.1.5",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/anstyle-query"
+        },
+        {
+          "name": "anstyle-wincon",
+          "type": "Cargo",
+          "version": "3.0.11",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/anstyle-wincon"
+        },
+        {
+          "name": "anstyle",
+          "type": "Cargo",
+          "version": "1.0.13",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/anstyle"
+        },
+        {
+          "name": "atomic-waker",
+          "type": "Cargo",
+          "version": "1.1.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/atomic-waker"
+        },
+        {
+          "name": "axum-core",
+          "type": "Cargo",
+          "version": "0.5.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/axum-core"
+        },
+        {
+          "name": "axum",
+          "type": "Cargo",
+          "version": "0.8.8",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/axum",
+          "license": "MIT"
+        },
+        {
+          "name": "bitflags",
+          "type": "Cargo",
+          "version": "2.10.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/bitflags"
+        },
+        {
+          "name": "bumpalo",
+          "type": "Cargo",
+          "version": "3.19.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/bumpalo"
+        },
+        {
+          "name": "bytes",
+          "type": "Cargo",
+          "version": "1.11.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/bytes"
+        },
+        {
+          "name": "cc",
+          "type": "Cargo",
+          "version": "1.2.52",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/cc"
+        },
+        {
+          "name": "cesu8",
+          "type": "Cargo",
+          "version": "1.1.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/cesu8"
+        },
+        {
+          "name": "cfg_aliases",
+          "type": "Cargo",
+          "version": "0.2.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/cfg_aliases"
+        },
+        {
+          "name": "cfg-if",
+          "type": "Cargo",
+          "version": "1.0.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/cfg-if"
+        },
+        {
+          "name": "colorchoice",
+          "type": "Cargo",
+          "version": "1.0.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/colorchoice"
+        },
+        {
+          "name": "combine",
+          "type": "Cargo",
+          "version": "4.6.7",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/combine"
+        },
+        {
+          "name": "core-foundation-sys",
+          "type": "Cargo",
+          "version": "0.8.7",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/core-foundation-sys"
+        },
+        {
+          "name": "core-foundation",
+          "type": "Cargo",
+          "version": "0.10.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/core-foundation"
+        },
+        {
+          "name": "displaydoc",
+          "type": "Cargo",
+          "version": "0.2.5",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/displaydoc"
+        },
+        {
+          "name": "env_filter",
+          "type": "Cargo",
+          "version": "0.1.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/env_filter"
+        },
+        {
+          "name": "env_logger",
+          "type": "Cargo",
+          "version": "0.11.8",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/env_logger",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "errno",
+          "type": "Cargo",
+          "version": "0.3.15",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/errno"
+        },
+        {
+          "name": "eyre",
+          "type": "Cargo",
+          "version": "0.6.12",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/eyre",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "fastbloom",
+          "type": "Cargo",
+          "version": "0.14.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/fastbloom"
+        },
+        {
+          "name": "find-msvc-tools",
+          "type": "Cargo",
+          "version": "0.1.7",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/find-msvc-tools"
+        },
+        {
+          "name": "form_urlencoded",
+          "type": "Cargo",
+          "version": "1.2.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/form_urlencoded"
+        },
+        {
+          "name": "futures-channel",
+          "type": "Cargo",
+          "version": "0.3.31",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/futures-channel"
+        },
+        {
+          "name": "futures-core",
+          "type": "Cargo",
+          "version": "0.3.31",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/futures-core"
+        },
+        {
+          "name": "futures-task",
+          "type": "Cargo",
+          "version": "0.3.31",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/futures-task"
+        },
+        {
+          "name": "futures-util",
+          "type": "Cargo",
+          "version": "0.3.31",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/futures-util"
+        },
+        {
+          "name": "getrandom",
+          "type": "Cargo",
+          "version": "0.2.17",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/getrandom"
+        },
+        {
+          "name": "getrandom",
+          "type": "Cargo",
+          "version": "0.3.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/getrandom"
+        },
+        {
+          "name": "http-body-util",
+          "type": "Cargo",
+          "version": "0.1.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/http-body-util"
+        },
+        {
+          "name": "http-body",
+          "type": "Cargo",
+          "version": "1.0.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/http-body"
+        },
+        {
+          "name": "http",
+          "type": "Cargo",
+          "version": "1.4.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/http"
+        },
+        {
+          "name": "httparse",
+          "type": "Cargo",
+          "version": "1.10.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/httparse"
+        },
+        {
+          "name": "httpdate",
+          "type": "Cargo",
+          "version": "1.0.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/httpdate"
+        },
+        {
+          "name": "hyper-util",
+          "type": "Cargo",
+          "version": "0.1.19",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/hyper-util"
+        },
+        {
+          "name": "hyper",
+          "type": "Cargo",
+          "version": "1.8.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/hyper"
+        },
+        {
+          "name": "icu_collections",
+          "type": "Cargo",
+          "version": "2.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_collections"
+        },
+        {
+          "name": "icu_locale_core",
+          "type": "Cargo",
+          "version": "2.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_locale_core"
+        },
+        {
+          "name": "icu_normalizer_data",
+          "type": "Cargo",
+          "version": "2.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_normalizer_data"
+        },
+        {
+          "name": "icu_normalizer",
+          "type": "Cargo",
+          "version": "2.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_normalizer"
+        },
+        {
+          "name": "icu_properties_data",
+          "type": "Cargo",
+          "version": "2.1.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_properties_data"
+        },
+        {
+          "name": "icu_properties",
+          "type": "Cargo",
+          "version": "2.1.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_properties"
+        },
+        {
+          "name": "icu_provider",
+          "type": "Cargo",
+          "version": "2.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/icu_provider"
+        },
+        {
+          "name": "idna_adapter",
+          "type": "Cargo",
+          "version": "1.2.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/idna_adapter"
+        },
+        {
+          "name": "idna",
+          "type": "Cargo",
+          "version": "1.1.0",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/idna",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "indenter",
+          "type": "Cargo",
+          "version": "0.3.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/indenter"
+        },
+        {
+          "name": "is_terminal_polyfill",
+          "type": "Cargo",
+          "version": "1.70.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/is_terminal_polyfill"
+        },
+        {
+          "name": "itoa",
+          "type": "Cargo",
+          "version": "1.0.17",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/itoa"
+        },
+        {
+          "name": "jiff-static",
+          "type": "Cargo",
+          "version": "0.2.18",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/jiff-static"
+        },
+        {
+          "name": "jiff",
+          "type": "Cargo",
+          "version": "0.2.18",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/jiff"
+        },
+        {
+          "name": "jni-sys",
+          "type": "Cargo",
+          "version": "0.3.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/jni-sys"
+        },
+        {
+          "name": "jni",
+          "type": "Cargo",
+          "version": "0.21.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/jni"
+        },
+        {
+          "name": "js-sys",
+          "type": "Cargo",
+          "version": "0.3.83",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/js-sys"
+        },
+        {
+          "name": "libc",
+          "type": "Cargo",
+          "version": "0.2.180",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/libc"
+        },
+        {
+          "name": "libm",
+          "type": "Cargo",
+          "version": "0.2.15",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/libm"
+        },
+        {
+          "name": "litemap",
+          "type": "Cargo",
+          "version": "0.8.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/litemap"
+        },
+        {
+          "name": "lock_api",
+          "type": "Cargo",
+          "version": "0.4.14",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/lock_api"
+        },
+        {
+          "name": "log",
+          "type": "Cargo",
+          "version": "0.4.29",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/log",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "lru-slab",
+          "type": "Cargo",
+          "version": "0.1.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/lru-slab"
+        },
+        {
+          "name": "matchit",
+          "type": "Cargo",
+          "version": "0.8.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/matchit"
+        },
+        {
+          "name": "memchr",
+          "type": "Cargo",
+          "version": "2.7.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/memchr"
+        },
+        {
+          "name": "mime",
+          "type": "Cargo",
+          "version": "0.3.17",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/mime"
+        },
+        {
+          "name": "mio",
+          "type": "Cargo",
+          "version": "1.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/mio"
+        },
+        {
+          "name": "once_cell_polyfill",
+          "type": "Cargo",
+          "version": "1.70.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/once_cell_polyfill"
+        },
+        {
+          "name": "once_cell",
+          "type": "Cargo",
+          "version": "1.21.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/once_cell"
+        },
+        {
+          "name": "openssl-probe",
+          "type": "Cargo",
+          "version": "0.2.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/openssl-probe"
+        },
+        {
+          "name": "parking_lot_core",
+          "type": "Cargo",
+          "version": "0.9.12",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/parking_lot_core"
+        },
+        {
+          "name": "parking_lot",
+          "type": "Cargo",
+          "version": "0.12.5",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/parking_lot",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "percent-encoding",
+          "type": "Cargo",
+          "version": "2.3.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/percent-encoding"
+        },
+        {
+          "name": "pin-project-lite",
+          "type": "Cargo",
+          "version": "0.2.16",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/pin-project-lite"
+        },
+        {
+          "name": "pin-utils",
+          "type": "Cargo",
+          "version": "0.1.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/pin-utils"
+        },
+        {
+          "name": "portable-atomic-util",
+          "type": "Cargo",
+          "version": "0.2.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/portable-atomic-util"
+        },
+        {
+          "name": "portable-atomic",
+          "type": "Cargo",
+          "version": "1.13.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/portable-atomic"
+        },
+        {
+          "name": "potential_utf",
+          "type": "Cargo",
+          "version": "0.1.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/potential_utf"
+        },
+        {
+          "name": "ppv-lite86",
+          "type": "Cargo",
+          "version": "0.2.21",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/ppv-lite86"
+        },
+        {
+          "name": "proc-macro2",
+          "type": "Cargo",
+          "version": "1.0.105",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/proc-macro2"
+        },
+        {
+          "name": "quinn-proto",
+          "type": "Cargo",
+          "version": "0.11.13",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/quinn-proto"
+        },
+        {
+          "name": "quinn-udp",
+          "type": "Cargo",
+          "version": "0.5.14",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/quinn-udp"
+        },
+        {
+          "name": "quinn",
+          "type": "Cargo",
+          "version": "0.11.9",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/quinn",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "quote",
+          "type": "Cargo",
+          "version": "1.0.43",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/quote"
+        },
+        {
+          "name": "r-efi",
+          "type": "Cargo",
+          "version": "5.3.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/r-efi"
+        },
+        {
+          "name": "rand_chacha",
+          "type": "Cargo",
+          "version": "0.9.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rand_chacha"
+        },
+        {
+          "name": "rand_core",
+          "type": "Cargo",
+          "version": "0.9.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rand_core"
+        },
+        {
+          "name": "rand",
+          "type": "Cargo",
+          "version": "0.9.2",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/rand",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "redox_syscall",
+          "type": "Cargo",
+          "version": "0.5.18",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/redox_syscall"
+        },
+        {
+          "name": "regex-automata",
+          "type": "Cargo",
+          "version": "0.4.13",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/regex-automata"
+        },
+        {
+          "name": "regex-syntax",
+          "type": "Cargo",
+          "version": "0.8.8",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/regex-syntax"
+        },
+        {
+          "name": "regex",
+          "type": "Cargo",
+          "version": "1.12.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/regex"
+        },
+        {
+          "name": "ring",
+          "type": "Cargo",
+          "version": "0.17.14",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/ring"
+        },
+        {
+          "name": "rustc-hash",
+          "type": "Cargo",
+          "version": "2.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustc-hash"
+        },
+        {
+          "name": "rustls-native-certs",
+          "type": "Cargo",
+          "version": "0.8.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustls-native-certs"
+        },
+        {
+          "name": "rustls-pki-types",
+          "type": "Cargo",
+          "version": "1.13.2",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/rustls-pki-types",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "rustls-platform-verifier-android",
+          "type": "Cargo",
+          "version": "0.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustls-platform-verifier-android"
+        },
+        {
+          "name": "rustls-platform-verifier",
+          "type": "Cargo",
+          "version": "0.6.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustls-platform-verifier"
+        },
+        {
+          "name": "rustls-webpki",
+          "type": "Cargo",
+          "version": "0.103.8",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustls-webpki"
+        },
+        {
+          "name": "rustls",
+          "type": "Cargo",
+          "version": "0.23.36",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustls"
+        },
+        {
+          "name": "rustversion",
+          "type": "Cargo",
+          "version": "1.0.22",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/rustversion"
+        },
+        {
+          "name": "ryu",
+          "type": "Cargo",
+          "version": "1.0.22",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/ryu"
+        },
+        {
+          "name": "same-file",
+          "type": "Cargo",
+          "version": "1.0.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/same-file"
+        },
+        {
+          "name": "schannel",
+          "type": "Cargo",
+          "version": "0.1.28",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/schannel"
+        },
+        {
+          "name": "scopeguard",
+          "type": "Cargo",
+          "version": "1.2.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/scopeguard"
+        },
+        {
+          "name": "security-framework-sys",
+          "type": "Cargo",
+          "version": "2.15.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/security-framework-sys"
+        },
+        {
+          "name": "security-framework",
+          "type": "Cargo",
+          "version": "3.5.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/security-framework"
+        },
+        {
+          "name": "serde_core",
+          "type": "Cargo",
+          "version": "1.0.228",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/serde_core"
+        },
+        {
+          "name": "serde_derive",
+          "type": "Cargo",
+          "version": "1.0.228",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/serde_derive"
+        },
+        {
+          "name": "serde_json",
+          "type": "Cargo",
+          "version": "1.0.149",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/serde_json",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "serde_path_to_error",
+          "type": "Cargo",
+          "version": "0.1.20",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/serde_path_to_error"
+        },
+        {
+          "name": "serde_urlencoded",
+          "type": "Cargo",
+          "version": "0.7.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/serde_urlencoded"
+        },
+        {
+          "name": "serde",
+          "type": "Cargo",
+          "version": "1.0.228",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/serde",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "shlex",
+          "type": "Cargo",
+          "version": "1.3.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/shlex"
+        },
+        {
+          "name": "signal-hook-registry",
+          "type": "Cargo",
+          "version": "1.4.9",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/signal-hook-registry"
+        },
+        {
+          "name": "siphasher",
+          "type": "Cargo",
+          "version": "1.0.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/siphasher"
+        },
+        {
+          "name": "slab",
+          "type": "Cargo",
+          "version": "0.4.11",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/slab"
+        },
+        {
+          "name": "smallvec",
+          "type": "Cargo",
+          "version": "1.15.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/smallvec"
+        },
+        {
+          "name": "socket2",
+          "type": "Cargo",
+          "version": "0.6.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/socket2"
+        },
+        {
+          "name": "stable_deref_trait",
+          "type": "Cargo",
+          "version": "1.2.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/stable_deref_trait"
+        },
+        {
+          "name": "subtle",
+          "type": "Cargo",
+          "version": "2.6.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/subtle"
+        },
+        {
+          "name": "syn",
+          "type": "Cargo",
+          "version": "2.0.114",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/syn"
+        },
+        {
+          "name": "sync_wrapper",
+          "type": "Cargo",
+          "version": "1.0.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/sync_wrapper"
+        },
+        {
+          "name": "synstructure",
+          "type": "Cargo",
+          "version": "0.13.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/synstructure"
+        },
+        {
+          "name": "thiserror-impl",
+          "type": "Cargo",
+          "version": "1.0.69",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/thiserror-impl"
+        },
+        {
+          "name": "thiserror-impl",
+          "type": "Cargo",
+          "version": "2.0.17",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/thiserror-impl"
+        },
+        {
+          "name": "thiserror",
+          "type": "Cargo",
+          "version": "1.0.69",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/thiserror",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "thiserror",
+          "type": "Cargo",
+          "version": "2.0.17",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/thiserror",
+          "license": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "tinystr",
+          "type": "Cargo",
+          "version": "0.8.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tinystr"
+        },
+        {
+          "name": "tinyvec_macros",
+          "type": "Cargo",
+          "version": "0.1.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tinyvec_macros"
+        },
+        {
+          "name": "tinyvec",
+          "type": "Cargo",
+          "version": "1.10.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tinyvec"
+        },
+        {
+          "name": "tokio-macros",
+          "type": "Cargo",
+          "version": "2.6.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tokio-macros"
+        },
+        {
+          "name": "tokio",
+          "type": "Cargo",
+          "version": "1.49.0",
+          "scopes": [
+            "dependencies",
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock",
+            "relay/Cargo.toml"
+          ],
+          "href": "https://crates.io/crates/tokio",
+          "license": "MIT"
+        },
+        {
+          "name": "tower-layer",
+          "type": "Cargo",
+          "version": "0.3.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tower-layer"
+        },
+        {
+          "name": "tower-service",
+          "type": "Cargo",
+          "version": "0.3.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tower-service"
+        },
+        {
+          "name": "tower",
+          "type": "Cargo",
+          "version": "0.5.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tower"
+        },
+        {
+          "name": "tracing-core",
+          "type": "Cargo",
+          "version": "0.1.36",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tracing-core"
+        },
+        {
+          "name": "tracing",
+          "type": "Cargo",
+          "version": "0.1.44",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/tracing"
+        },
+        {
+          "name": "unicode-ident",
+          "type": "Cargo",
+          "version": "1.0.22",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/unicode-ident"
+        },
+        {
+          "name": "untrusted",
+          "type": "Cargo",
+          "version": "0.9.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/untrusted"
+        },
+        {
+          "name": "utf8_iter",
+          "type": "Cargo",
+          "version": "1.0.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/utf8_iter"
+        },
+        {
+          "name": "utf8parse",
+          "type": "Cargo",
+          "version": "0.2.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/utf8parse"
+        },
+        {
+          "name": "walkdir",
+          "type": "Cargo",
+          "version": "2.5.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/walkdir"
+        },
+        {
+          "name": "wasi",
+          "type": "Cargo",
+          "version": "0.11.1+wasi-snapshot-preview1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wasi"
+        },
+        {
+          "name": "wasip2",
+          "type": "Cargo",
+          "version": "1.0.1+wasi-0.2.4",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wasip2"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "type": "Cargo",
+          "version": "0.2.106",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wasm-bindgen-macro-support"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "type": "Cargo",
+          "version": "0.2.106",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wasm-bindgen-macro"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "type": "Cargo",
+          "version": "0.2.106",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wasm-bindgen-shared"
+        },
+        {
+          "name": "wasm-bindgen",
+          "type": "Cargo",
+          "version": "0.2.106",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wasm-bindgen"
+        },
+        {
+          "name": "web-time",
+          "type": "Cargo",
+          "version": "1.1.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/web-time"
+        },
+        {
+          "name": "webpki-root-certs",
+          "type": "Cargo",
+          "version": "1.0.5",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/webpki-root-certs"
+        },
+        {
+          "name": "winapi-util",
+          "type": "Cargo",
+          "version": "0.1.11",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/winapi-util"
+        },
+        {
+          "name": "windows_aarch64_gnullvm",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_aarch64_gnullvm"
+        },
+        {
+          "name": "windows_aarch64_gnullvm",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_aarch64_gnullvm"
+        },
+        {
+          "name": "windows_aarch64_gnullvm",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_aarch64_gnullvm"
+        },
+        {
+          "name": "windows_aarch64_msvc",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_aarch64_msvc"
+        },
+        {
+          "name": "windows_aarch64_msvc",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_aarch64_msvc"
+        },
+        {
+          "name": "windows_aarch64_msvc",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_aarch64_msvc"
+        },
+        {
+          "name": "windows_i686_gnu",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_gnu"
+        },
+        {
+          "name": "windows_i686_gnu",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_gnu"
+        },
+        {
+          "name": "windows_i686_gnu",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_gnu"
+        },
+        {
+          "name": "windows_i686_gnullvm",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_gnullvm"
+        },
+        {
+          "name": "windows_i686_gnullvm",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_gnullvm"
+        },
+        {
+          "name": "windows_i686_msvc",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_msvc"
+        },
+        {
+          "name": "windows_i686_msvc",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_msvc"
+        },
+        {
+          "name": "windows_i686_msvc",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_i686_msvc"
+        },
+        {
+          "name": "windows_x86_64_gnu",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_gnu"
+        },
+        {
+          "name": "windows_x86_64_gnu",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_gnu"
+        },
+        {
+          "name": "windows_x86_64_gnu",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_gnu"
+        },
+        {
+          "name": "windows_x86_64_gnullvm",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_gnullvm"
+        },
+        {
+          "name": "windows_x86_64_gnullvm",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_gnullvm"
+        },
+        {
+          "name": "windows_x86_64_gnullvm",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_gnullvm"
+        },
+        {
+          "name": "windows_x86_64_msvc",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_msvc"
+        },
+        {
+          "name": "windows_x86_64_msvc",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_msvc"
+        },
+        {
+          "name": "windows_x86_64_msvc",
+          "type": "Cargo",
+          "version": "0.53.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows_x86_64_msvc"
+        },
+        {
+          "name": "windows-link",
+          "type": "Cargo",
+          "version": "0.2.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-link"
+        },
+        {
+          "name": "windows-sys",
+          "type": "Cargo",
+          "version": "0.45.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-sys"
+        },
+        {
+          "name": "windows-sys",
+          "type": "Cargo",
+          "version": "0.52.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-sys"
+        },
+        {
+          "name": "windows-sys",
+          "type": "Cargo",
+          "version": "0.60.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-sys"
+        },
+        {
+          "name": "windows-sys",
+          "type": "Cargo",
+          "version": "0.61.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-sys"
+        },
+        {
+          "name": "windows-targets",
+          "type": "Cargo",
+          "version": "0.42.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-targets"
+        },
+        {
+          "name": "windows-targets",
+          "type": "Cargo",
+          "version": "0.52.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-targets"
+        },
+        {
+          "name": "windows-targets",
+          "type": "Cargo",
+          "version": "0.53.5",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/windows-targets"
+        },
+        {
+          "name": "wit-bindgen",
+          "type": "Cargo",
+          "version": "0.46.0",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/wit-bindgen"
+        },
+        {
+          "name": "writeable",
+          "type": "Cargo",
+          "version": "0.6.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/writeable"
+        },
+        {
+          "name": "yoke-derive",
+          "type": "Cargo",
+          "version": "0.8.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/yoke-derive"
+        },
+        {
+          "name": "yoke",
+          "type": "Cargo",
+          "version": "0.8.1",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/yoke"
+        },
+        {
+          "name": "zerocopy-derive",
+          "type": "Cargo",
+          "version": "0.8.33",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerocopy-derive"
+        },
+        {
+          "name": "zerocopy",
+          "type": "Cargo",
+          "version": "0.8.33",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerocopy"
+        },
+        {
+          "name": "zerofrom-derive",
+          "type": "Cargo",
+          "version": "0.1.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerofrom-derive"
+        },
+        {
+          "name": "zerofrom",
+          "type": "Cargo",
+          "version": "0.1.6",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerofrom"
+        },
+        {
+          "name": "zeroize",
+          "type": "Cargo",
+          "version": "1.8.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zeroize"
+        },
+        {
+          "name": "zerotrie",
+          "type": "Cargo",
+          "version": "0.2.3",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerotrie"
+        },
+        {
+          "name": "zerovec-derive",
+          "type": "Cargo",
+          "version": "0.11.2",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerovec-derive"
+        },
+        {
+          "name": "zerovec",
+          "type": "Cargo",
+          "version": "0.11.5",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zerovec"
+        },
+        {
+          "name": "zmij",
+          "type": "Cargo",
+          "version": "1.0.14",
+          "scopes": [
+            "locked"
+          ],
+          "evidence": [
+            "relay/Cargo.lock"
+          ],
+          "href": "https://crates.io/crates/zmij"
+        },
+        {
+          "name": "com.mojang:minecraft",
+          "type": "Maven",
+          "version": "${minecraftVersion}",
+          "scopes": [
+            "minecraft"
+          ],
+          "evidence": [
+            "common/build.gradle",
+            "fabric/build.gradle"
+          ],
+          "href": "https://central.sonatype.com/artifact/com.mojang/minecraft"
+        },
+        {
+          "name": "io.netty:netty-codec-classes-quic",
+          "type": "Maven",
+          "version": "${nettyVersion}",
+          "scopes": [
+            "implementation",
+            "quicClasses"
+          ],
+          "evidence": [
+            "common/build.gradle",
+            "neoforge/build.gradle"
+          ],
+          "href": "https://central.sonatype.com/artifact/io.netty/netty-codec-classes-quic"
+        },
+        {
+          "name": "io.netty:netty-codec-native-quic",
+          "type": "Maven",
+          "version": "${nettyVersion}:${platform}",
+          "scopes": [
+            "quicNatives",
+            "testRuntimeOnly"
+          ],
+          "evidence": [
+            "common/build.gradle",
+            "neoforge/build.gradle"
+          ],
+          "href": "https://central.sonatype.com/artifact/io.netty/netty-codec-native-quic"
+        },
+        {
+          "name": "net.fabricmc:fabric-loader",
+          "type": "Maven",
+          "version": "0.20.1",
+          "scopes": [
+            "compileOnly",
+            "implementation"
+          ],
+          "evidence": [
+            "common/build.gradle",
+            "fabric/build.gradle"
+          ],
+          "href": "https://central.sonatype.com/artifact/net.fabricmc/fabric-loader"
+        },
+        {
+          "name": "net.fabricmc:sponge-mixin",
+          "type": "Maven",
+          "version": "0.17.5+mixin.0.8.7",
+          "scopes": [
+            "compileOnly"
+          ],
+          "evidence": [
+            "common/build.gradle"
+          ],
+          "href": "https://central.sonatype.com/artifact/net.fabricmc/sponge-mixin"
+        },
+        {
+          "name": "net.fabricmc.fabric-api:fabric-api",
+          "type": "Maven",
+          "version": "0.170.1+26.4.1",
+          "scopes": [
+            "implementation"
+          ],
+          "evidence": [
+            "fabric/build.gradle"
+          ],
+          "href": "https://central.sonatype.com/artifact/net.fabricmc.fabric-api/fabric-api"
+        }
+      ],
+      "pack": []
+    },
+    {
       "name": "HMLabs-Gaming/hmlabs.eu",
       "branch": "main",
       "sha": "98b1565776c519c51eb318b83e0fdc787964db6d",
@@ -26089,7 +28609,7 @@
     {
       "name": "modrinth/code",
       "branch": "main",
-      "sha": "40db6f53103793ff08b8b725e09094a7091bba91",
+      "sha": "8df3eba3b84d6072c3cd79d2acf29b7204d113e8",
       "archived": false,
       "template": false,
       "fork": false,
@@ -26107,143 +28627,143 @@
       "documents": [
         {
           "name": ".github/workflows/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/.github/workflows/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/.github/workflows/COPYING.md"
         },
         {
           "name": ".github/workflows/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/.github/workflows/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/.github/workflows/LICENSE"
         },
         {
           "name": "COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/COPYING.md"
         },
         {
           "name": "apps/app-frontend/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/app-frontend/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/app-frontend/COPYING.md"
         },
         {
           "name": "apps/app-frontend/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/app-frontend/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/app-frontend/LICENSE"
         },
         {
           "name": "apps/app/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/app/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/app/COPYING.md"
         },
         {
           "name": "apps/app/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/app/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/app/LICENSE"
         },
         {
           "name": "apps/docs/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/docs/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/docs/COPYING.md"
         },
         {
           "name": "apps/docs/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/docs/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/docs/LICENSE"
         },
         {
           "name": "apps/frontend/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/frontend/COPYING.md"
         },
         {
           "name": "apps/frontend/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/frontend/LICENSE"
         },
         {
           "name": "apps/frontend/src/components/project-review/project-info/edit/license.vue",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/components/project-review/project-info/edit/license.vue"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/frontend/src/components/project-review/project-info/edit/license.vue"
         },
         {
           "name": "apps/frontend/src/components/project-review/project-info/project/license.vue",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/components/project-review/project-info/project/license.vue"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/frontend/src/components/project-review/project-info/project/license.vue"
         },
         {
           "name": "apps/frontend/src/pages/[type]/[project]/settings/license.vue",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/frontend/src/pages/%5Btype%5D/%5Bproject%5D/settings/license.vue"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/frontend/src/pages/%5Btype%5D/%5Bproject%5D/settings/license.vue"
         },
         {
           "name": "apps/labrinth/LICENSE.txt",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/labrinth/LICENSE.txt"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/labrinth/LICENSE.txt"
         },
         {
           "name": "apps/labrinth/fixtures/license.sql",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/labrinth/fixtures/license.sql"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/labrinth/fixtures/license.sql"
         },
         {
           "name": "apps/labrinth/src/validate/project/license.rs",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/labrinth/src/validate/project/license.rs"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/apps/labrinth/src/validate/project/license.rs"
         },
         {
           "name": "packages/api-client/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/api-client/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/api-client/LICENSE"
         },
         {
           "name": "packages/app-lib/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/app-lib/COPYING.md"
         },
         {
           "name": "packages/assets/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/assets/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/assets/COPYING.md"
         },
         {
           "name": "packages/assets/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/assets/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/assets/LICENSE"
         },
         {
           "name": "packages/async-minecraft-ping/LICENSE-APACHE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/async-minecraft-ping/LICENSE-APACHE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/async-minecraft-ping/LICENSE-APACHE"
         },
         {
           "name": "packages/async-minecraft-ping/LICENSE-MIT",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/async-minecraft-ping/LICENSE-MIT"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/async-minecraft-ping/LICENSE-MIT"
         },
         {
           "name": "packages/blog/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/blog/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/blog/COPYING.md"
         },
         {
           "name": "packages/blog/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/blog/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/blog/LICENSE"
         },
         {
           "name": "packages/moderation/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/moderation/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/moderation/LICENSE"
         },
         {
           "name": "packages/moderation/src/data/issues/license.ts",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/moderation/src/data/issues/license.ts"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/moderation/src/data/issues/license.ts"
         },
         {
           "name": "packages/moderation/src/data/messages/checklist/messages/post-approval/metadata-issue/license.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/moderation/src/data/messages/checklist/messages/post-approval/metadata-issue/license.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/moderation/src/data/messages/checklist/messages/post-approval/metadata-issue/license.md"
         },
         {
           "name": "packages/moderation/src/data/nags/license.ts",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/moderation/src/data/nags/license.ts"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/moderation/src/data/nags/license.ts"
         },
         {
           "name": "packages/modrinth-sandbox/LICENSE-APACHE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/modrinth-sandbox/LICENSE-APACHE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/modrinth-sandbox/LICENSE-APACHE"
         },
         {
           "name": "packages/modrinth-sandbox/LICENSE-MIT",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/modrinth-sandbox/LICENSE-MIT"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/modrinth-sandbox/LICENSE-MIT"
         },
         {
           "name": "packages/toasty/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/toasty/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/toasty/LICENSE"
         },
         {
           "name": "packages/ui/COPYING.md",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/ui/COPYING.md"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/ui/COPYING.md"
         },
         {
           "name": "packages/ui/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/ui/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/ui/LICENSE"
         },
         {
           "name": "packages/utils/LICENSE",
-          "href": "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/utils/LICENSE"
+          "href": "https://github.com/modrinth/code/blob/8df3eba3b84d6072c3cd79d2acf29b7204d113e8/packages/utils/LICENSE"
         }
       ],
       "chain": [],
@@ -26266,6 +28786,28 @@
         {
           "name": "LICENSE",
           "href": "https://github.com/packwiz/packwiz/blob/170b22d785959dda5876b54b7f16e1b807a57fb6/LICENSE"
+        }
+      ],
+      "chain": [],
+      "incomplete": false
+    },
+    {
+      "name": "vgskye/e4mc-minecraft-architectury",
+      "branch": "rererewrite",
+      "sha": "1b58178c14296a48342e09161f9ef690411e6562",
+      "archived": false,
+      "template": false,
+      "fork": false,
+      "licenses": [
+        "MIT"
+      ],
+      "copyrights": [
+        "Copyright (c) 2024 Skye"
+      ],
+      "documents": [
+        {
+          "name": "LICENSE",
+          "href": "https://github.com/vgskye/e4mc-minecraft-architectury/blob/1b58178c14296a48342e09161f9ef690411e6562/LICENSE"
         }
       ],
       "chain": [],

@@ -4,9 +4,13 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import yaml from "js-yaml";
+import sharp from "sharp";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const destination = "src/content/docs";
+const relayPath = "infrastructure/website/api/world-host/relays.json";
+const relayRepo = "hm-world-host";
+const relayBranch = "rererewrite";
 const community = {
   CONTRIBUTING: ["contributing", "Contributing", "How to report issues, suggest features and submit changes."],
   CODE_OF_CONDUCT: ["code-of-conduct", "Code of Conduct", "Community standards and enforcement guidelines."],
@@ -15,6 +19,11 @@ const community = {
 };
 const communityFiles = Object.keys(community).map(name => name + ".md");
 const sources = [
+  {
+    repo: relayRepo,
+    directory: "projects/mods/hm-world-host",
+    required: "index installation hosting access joining privacy troubleshooting faq",
+  },
   { repo: ".github", directory: "open-source" },
   {
     repo: "release-workflows",
@@ -60,10 +69,35 @@ function eligible(name) {
   return true;
 }
 
+function validateRelays(bytes) {
+  const invalid = () => { throw Error("HM World Host: invalid relay directory"); };
+  if (!bytes || bytes.length > 8192 || bytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf]))) invalid();
+  const text = decoder.decode(bytes);
+  const data = JSON.parse(text);
+  const keys = (value, names) => value && typeof value === "object" &&
+    Object.keys(value).length === names.length && names.every(key => Object.hasOwn(value, key));
+  if (!keys(data, ["version", "relays"]) || data.version !== 1 ||
+      !Array.isArray(data.relays) || data.relays.length < 1 || data.relays.length > 4) invalid();
+  // JSON.parse collapses duplicate keys. Count the original property tokens too.
+  const tokens = text.match(/"(?:\\.|[^"\\])*"(?=\s*:)/g);
+  if (tokens?.length !== 2 + 4 * data.relays.length) invalid();
+  const ids = new Set();
+  for (const relay of data.relays) {
+    if (!keys(relay, ["id", "region", "host", "port"]) ||
+        typeof relay.id !== "string" || !/^[a-z][a-z0-9]{1,11}$/.test(relay.id) ||
+        ids.has(relay.id) || typeof relay.region !== "string" ||
+        !/^[A-Za-z0-9][A-Za-z0-9 ,.-]{0,31}$/.test(relay.region) || relay.region.endsWith(" ") ||
+        relay.host !== relay.id + ".host.hmlabs.eu" || relay.port !== 25575) invalid();
+    ids.add(relay.id);
+  }
+  if (/[.eE]/.test(text.replace(/"(?:\\.|[^"\\])*"/g, ""))) invalid();
+}
+
 async function snapshot(repo, work) {
   const files = new Map();
-  if (local) {
-    const checkout = path.resolve(root, local, repo);
+  const override = repo === relayRepo && process.env.HMLABS_WORLD_HOST_ROOT;
+  if (local || override) {
+    const checkout = override ? path.resolve(root, override) : path.resolve(root, local, repo);
     if (repo === ".github") {
       if (!(await fs.lstat(checkout)).isDirectory()) throw Error("Invalid community checkout");
       for (const name of communityFiles) {
@@ -85,6 +119,20 @@ async function snapshot(repo, work) {
       }
     }
     await read();
+    if (repo === relayRepo) {
+      let file = checkout;
+      for (const part of relayPath.split("/")) {
+        file = path.join(file, part);
+        const stat = await fs.lstat(file);
+        if (part === "relays.json" ? !stat.isFile() || stat.size > 8192 : !stat.isDirectory()) {
+          throw Error("Invalid HM World Host relay source");
+        }
+      }
+      files.set(relayPath, await fs.readFile(file));
+      const icon = path.join(checkout, "icon-512.png");
+      if (!(await fs.lstat(icon)).isFile()) throw Error("Invalid HM World Host icon");
+      files.set("icon-512.png", await fs.readFile(icon));
+    }
     if (repo === "icon-generator") {
       const assets = path.join(checkout, "public");
       const mark = path.join(assets, "mark.svg");
@@ -99,11 +147,12 @@ async function snapshot(repo, work) {
     await fs.mkdir(work);
     git(work, "init", "--bare", "--quiet");
     git(work, "fetch", "--quiet", "--depth=1", "--no-tags",
-      "https://github.com/HMLabs-Gaming/" + repo + ".git", "refs/heads/main");
+      "https://github.com/HMLabs-Gaming/" + repo + ".git", "refs/heads/" + (repo === relayRepo ? relayBranch : "main"));
     const sha = git(work, "rev-parse", "FETCH_HEAD").toString().trim();
     console.log(repo, sha);
     const paths = repo === ".github" ? communityFiles : ["docs/"];
     if (repo === "icon-generator") paths.push("public/mark.svg");
+    if (repo === relayRepo) paths.push(relayPath, "icon-512.png");
     const entries = git(work, "ls-tree", "-rz", sha, "--", ...paths).toString().split("\0");
     for (const entry of entries) {
       const match = /^100644 blob ([a-f0-9]+)\t(.+)$/.exec(entry);
@@ -113,10 +162,16 @@ async function snapshot(repo, work) {
         if (communityFiles.includes(file)) files.set(file, git(work, "cat-file", "blob", hash));
       } else if (repo === "icon-generator" && file === "public/mark.svg") {
         files.set("mark.svg", git(work, "cat-file", "blob", hash));
+      } else if (repo === relayRepo && [relayPath, "icon-512.png"].includes(file)) {
+        files.set(file, git(work, "cat-file", "blob", hash));
       } else if (file.startsWith("docs/") && eligible(file.slice(5))) {
         files.set(file.slice(5), git(work, "cat-file", "blob", hash));
       }
     }
+  }
+  if (repo === relayRepo) {
+    if (!files.has(relayPath)) throw Error("HM World Host: missing " + relayPath);
+    validateRelays(files.get(relayPath));
   }
   return files;
 }
@@ -159,7 +214,9 @@ function rewrite(body, name, files, repo, assets) {
         )).replace(/\/$/, "");
         if (target.startsWith("../") || target === "..") throw Error("Link outside repository: " + url);
         if (!target.startsWith("docs/") && target !== "docs") {
-          href = base + (raw.endsWith("/") ? "/tree/main/" : "/blob/main/") + target.split("/").map(encodeURIComponent).join("/");
+          if (repo === relayRepo && target.startsWith("docs-internal/")) throw Error("Internal documentation link");
+          const branch = repo === relayRepo ? relayBranch : "main";
+          href = base + (raw.endsWith("/") ? "/tree/" : "/blob/") + branch + "/" + target.split("/").map(encodeURIComponent).join("/");
         } else {
           const file = target === "docs" ? "index.md" : target.slice(5);
           const page = [file, file + ".md", file + "/index.md"].find(candidate => candidate.endsWith(".md") && files.has(candidate));
@@ -235,7 +292,8 @@ async function prepare(source, files, stage) {
         !Number.isSafeInteger(sidebar?.order) || orders.has(sidebar.order) ||
         !match[2].trim()) throw Error(repo + ": invalid page metadata in " + name);
     orders.add(sidebar.order);
-    const editUrl = "https://github.com/HMLabs-Gaming/" + repo + "/edit/main/docs/" + name;
+    const branch = repo === relayRepo ? relayBranch : "main";
+    const editUrl = "https://github.com/HMLabs-Gaming/" + repo + "/edit/" + branch + "/docs/" + name;
     const header = yaml.dump({ title, description, sidebar: { order: sidebar.order }, editUrl });
     let body = rewrite(match[2].replace(/^\s*# [^\n]+\n/, ""), name, files, repo, assets);
     if (repo === "icon-generator" && name === "index.md") {
@@ -245,6 +303,12 @@ async function prepare(source, files, stage) {
     await save(name, "---\n" + header + "---\n" + body);
   }
   for (const asset of assets) await save(asset, files.get(asset));
+  if (repo === relayRepo) {
+    const icon = sharp(files.get("icon-512.png"), { limitInputPixels: 512 * 512 });
+    const { format, width, height } = await icon.metadata();
+    if (format !== "png" || width !== 512 || height !== 512) throw Error("Invalid HM World Host icon");
+    await save("icon-512.png", await icon.png().toBuffer());
+  }
   if (repo === "icon-generator") {
     // Accept only the standalone, single-path logo without scripts or external references.
     const mark = decoder.decode(files.get("mark.svg")).trim();
@@ -284,6 +348,7 @@ async function ensureDirectory(relative) {
 }
 const parent = await ensureDirectory(destination);
 await ensureDirectory(destination + "/projects/infrastructure");
+await ensureDirectory(destination + "/projects/mods");
 const stage = await fs.mkdtemp(path.join(parent, ".sync-"));
 const installed = [];
 let preserve = false;
@@ -295,6 +360,14 @@ try {
   for (const [index, source] of sources.entries()) {
     await prepare(source, snapshots[index], stage);
   }
+  const relayDir = await ensureDirectory("public/api/world-host");
+  const relayDest = path.join(relayDir, "relays.json");
+  const relayOutput = path.join(stage, "relays.json");
+  await fs.writeFile(relayOutput, snapshots[sources.findIndex(source => source.repo === relayRepo)].get(relayPath), { flag: "wx" });
+  const existing = await fs.lstat(relayDest).catch(error => {
+    if (error.code !== "ENOENT") throw error;
+  });
+  if (existing && !existing.isFile()) throw Error("Unsafe relay destination");
   for (const { directory } of sources) {
     const dest = path.join(parent, directory);
     const output = path.join(stage, directory);
@@ -304,6 +377,7 @@ try {
     installed.push({ dest, output, backup, exists });
     await fs.rename(output, dest);
   }
+  await fs.rename(relayOutput, relayDest);
 } catch (error) {
   preserve = true;
   for (const { dest, output, backup, exists } of installed.reverse()) {

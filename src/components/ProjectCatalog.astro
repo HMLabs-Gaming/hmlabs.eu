@@ -9,6 +9,7 @@ import { Icon } from "@astrojs/starlight/components";
 import { catalog, categories } from "../project-catalog";
 import launch from "../assets/launch/logo.png";
 import generator from "../content/docs/projects/infrastructure/icon-generator/mark.svg?url";
+import worldHost from "../content/docs/projects/mods/hm-world-host/icon-512.png";
 
 const icons = import.meta.glob<ImageMetadata>("../assets/projects/**/icon.png", {
   eager: true,
@@ -55,7 +56,8 @@ const loaders = [...new Set(downloads.flatMap(file => file.loader ? [file.loader
 
   <div class="grid">
     {catalog.map(project => {
-      const icon = project.category === "launcher" ? launch : icons[`../assets${project.href}icon.png`];
+      const icon = project.category === "launcher" ? launch :
+        project.href === "/projects/mods/hm-world-host/" ? worldHost : icons[`../assets${project.href}icon.png`];
       const files = project.downloads ?? [];
       const latest = files[0]?.versions[0];
       return (

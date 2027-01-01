@@ -94,6 +94,11 @@ export default defineConfig({
               slug: "projects/mods/hm-inventory-key",
             },
             {
+              label: "HM World Host",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "projects/mods/hm-world-host" } }],
+            },
+            {
               label: "Attribute PVP Helper Reforged",
               slug: "projects/mods/attribute-pvp-helper-reforged",
             },

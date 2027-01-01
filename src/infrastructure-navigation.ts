@@ -2,9 +2,17 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 
 export const onRequest = defineRouteMiddleware(({ locals, url }) => {
   const route = locals.starlightRoute;
-  const launch = route.sidebar.find((entry) => entry.type === "group" && entry.label === "Launch");
-  const sections = [...route.sidebar, ...(launch?.type === "group" ? launch.entries : [])].filter(
-    (entry) => entry.type === "group" && ["Open Source", "Infrastructure", "HM Launch Docs", "HugoSMP SDK"].includes(entry.label),
+  const nested = route.sidebar.flatMap(entry =>
+    entry.type === "group" && ["Launch", "Mods"].includes(entry.label) ? entry.entries : [],
+  );
+  const overviewPaths: Record<string, string> = {
+    "HugoSMP SDK": "/projects/hsmp-sdk/",
+    "HM Launch Docs": "/launch/docs/",
+    "HM World Host": "/projects/mods/hm-world-host/",
+    "Open Source": "/open-source/contributing/",
+  };
+  const sections = [...route.sidebar, ...nested].filter(
+    (entry) => entry.type === "group" && (entry.label === "Infrastructure" || Object.hasOwn(overviewPaths, entry.label)),
   );
   const infrastructure = sections.find((entry) => entry.label === "Infrastructure");
 
@@ -18,7 +26,7 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
       if (index < 0) continue;
 
       route.sidebar = [
-        ...(section.label === "HM Launch Docs" && launch?.type === "group" ? launch.entries : route.sidebar).filter((entry) => entry.type === "link" &&
+        ...(section.label === "HM Launch Docs" ? nested : route.sidebar).filter((entry) => entry.type === "link" &&
           entry.label === (section.label === "HM Launch Docs" ? "HM Launch" : "Projects")),
         { ...group, collapsed: false },
       ];
@@ -31,12 +39,12 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
     if (section.type !== "group" || section === infrastructure) continue;
     const overview = section.entries.find(
       (entry) => entry.type === "link" &&
-        entry.href === (section.label === "HugoSMP SDK" ? "/projects/hsmp-sdk/" : section.label === "HM Launch Docs" ? "/launch/docs/" : "/open-source/contributing/"),
+        entry.href === overviewPaths[section.label],
     );
     if (overview?.type === "link") {
       route.sidebar = route.sidebar.map((entry) =>
         entry.label === section.label ? { ...overview, label: section.label } :
-        entry.label === "Launch" && entry.type === "group" ? {
+        entry.type === "group" && ["Launch", "Mods"].includes(entry.label) ? {
           ...entry,
           entries: entry.entries.map((child) => child.label === section.label ? { ...overview, label: section.label } : child),
         } : entry,

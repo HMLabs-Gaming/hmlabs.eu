@@ -30,6 +30,13 @@ for (const file of globSync("projects/*/*/index.{md,mdx}", { cwd: docs }).sort()
 }
 
 export const config = {
+  headers: [{
+    source: "/api/world-host/relays.json",
+    headers: [
+      { key: "Content-Type", value: "application/json" },
+      { key: "Cache-Control", value: "public, max-age=300, s-maxage=300" },
+    ],
+  }],
   redirects: Array.from(redirects, ([source, destination]) => ({
     source,
     destination,

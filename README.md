@@ -76,7 +76,8 @@ require separate review. Check the original distribution notices for each releas
 ## Synced documentation
 
 `npm run dev` and `npm run build` first run `npm run sync:docs`. Git fetches a
-shallow snapshot of each public `main` branch. The generated directories under
+shallow snapshot of each public `main` branch, except HM World Host on `rererewrite`.
+The generated directories under
 `src/content/docs/projects/infrastructure/` and `src/content/docs/open-source/`
 are ignored by Git. Edit pages in
 the source repositories and rerun the sync to refresh them. Each guide needs
@@ -91,6 +92,12 @@ To preview unpublished changes, point `HMLABS_DOCS_ROOT` at the directory
 containing the `release-workflows`, `Hangar-Publish`, `icon-generator`, `hsmp-sdk` and `.github` checkouts. For sibling
 checkouts in PowerShell, run `$env:HMLABS_DOCS_ROOT = '..'` before the npm command.
 Remove the variable to use GitHub again. Leave it unset on Vercel.
+
+HM World Host uses the same snapshot for its public guides, project icon and relay
+directory. The sync validates the source and copies it byte for byte to
+`public/api/world-host/relays.json`. To test only that repository from a local
+working tree, set `$env:HMLABS_WORLD_HOST_ROOT = '../hm-world-host'` before
+`npm run build`. Leave this variable unset on Vercel.
 
 ## Contributing
 
