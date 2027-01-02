@@ -5209,7 +5209,7 @@
     {
       "name": "HMLabs-Gaming/hm-world-host",
       "branch": "rererewrite",
-      "sha": "422ca6ba845663ca37bf3ecdeba789cf61cd7393",
+      "sha": "598bf7f319539944b4c9a3ff7e4cc9b4090f2a6a",
       "archived": false,
       "template": false,
       "fork": true,
@@ -5217,20 +5217,21 @@
         "MIT"
       ],
       "copyrights": [
-        "Copyright (c) 2024 Skye"
+        "Copyright (c) 2024 Skye",
+        "Copyright (c) 2026 Henry Max Meyer"
       ],
       "documents": [
         {
           "name": "LICENSE",
-          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/422ca6ba845663ca37bf3ecdeba789cf61cd7393/LICENSE"
+          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/598bf7f319539944b4c9a3ff7e4cc9b4090f2a6a/LICENSE"
         },
         {
           "name": "relay/LICENSE-APACHE",
-          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/422ca6ba845663ca37bf3ecdeba789cf61cd7393/relay/LICENSE-APACHE"
+          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/598bf7f319539944b4c9a3ff7e4cc9b4090f2a6a/relay/LICENSE-APACHE"
         },
         {
           "name": "relay/LICENSE-MIT",
-          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/422ca6ba845663ca37bf3ecdeba789cf61cd7393/relay/LICENSE-MIT"
+          "href": "https://github.com/HMLabs-Gaming/hm-world-host/blob/598bf7f319539944b4c9a3ff7e4cc9b4090f2a6a/relay/LICENSE-MIT"
         }
       ],
       "chain": [
@@ -7729,7 +7730,7 @@
     {
       "name": "HMLabs-Gaming/hmlabs.eu",
       "branch": "main",
-      "sha": "98b1565776c519c51eb318b83e0fdc787964db6d",
+      "sha": "1ffcbcf8e554280ce62abeee75d086bc38d7b8fa",
       "archived": false,
       "template": false,
       "fork": false,
@@ -7745,7 +7746,7 @@
       "documents": [
         {
           "name": "LICENSE",
-          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/98b1565776c519c51eb318b83e0fdc787964db6d/LICENSE"
+          "href": "https://github.com/HMLabs-Gaming/hmlabs.eu/blob/1ffcbcf8e554280ce62abeee75d086bc38d7b8fa/LICENSE"
         }
       ],
       "chain": [],
